@@ -29,12 +29,12 @@ export function ProjectComp({ data, adminToken, onEditProduct, onDeleteProduct }
 
   return (
     <div className="col-lg-3 col-md-6 col-sm-10 mx-auto mb-4 d-flex align-items-stretch">
-      {/* Minimal Gray (#e5e7eb) Card */}
+      {/* Electric Cyan Slate Card Container */}
       <div
-        className="card text-dark border-0 shadow-sm rounded w-100 d-flex flex-column p-2"
-        style={{ backgroundColor: '#e5e7eb' }}
+        className="card bg-slate-card text-light border-secondary shadow-sm rounded w-100 d-flex flex-column p-2"
+        style={{ border: '1px solid rgba(255, 255, 255, 0.12)' }}
       >
-        <Link to={`/projectData/${productId}`} className="text-decoration-none text-dark" style={{ textDecoration: 'none' }}>
+        <Link to={`/projectData/${productId}`} className="text-decoration-none text-light" style={{ textDecoration: 'none' }}>
           <img
             src={imageSrc}
             className="card-img-top img-thumbnail border-0 shadow-sm"
@@ -45,27 +45,27 @@ export function ProjectComp({ data, adminToken, onEditProduct, onDeleteProduct }
             }}
           />
           <div className="card-body px-2 py-3 text-center">
-            <h2 className="text-dark font-weight-bold h5 mb-1" style={{ textDecoration: 'none' }}>{data.name}</h2>
+            <h2 className="text-cyan font-weight-bold h5 mb-1" style={{ textDecoration: 'none' }}>{data.name}</h2>
             {data.subtitle && (
-              <div className="text-muted small mb-2">{data.subtitle}</div>
+              <div className="text-secondary small mb-2">{data.subtitle}</div>
             )}
-            <p className="text-secondary small mb-2" style={{ minHeight: '38px', lineHeight: '1.4' }}>
+            <p className="text-muted small mb-2" style={{ minHeight: '38px', lineHeight: '1.4' }}>
               {descriptionText.length > 70 ? `${descriptionText.substring(0, 70)}...` : descriptionText}
             </p>
             
-            {/* Client Rating */}
-            <div className="badge badge-warning text-dark px-3 py-1 font-weight-bold small mb-1">
-              <i className="fas fa-star text-dark mr-1"></i> Client Rating: {clientRating} / 5.0
+            {/* Client Rating Badge */}
+            <div className="badge badge-outline border border-cyan text-cyan px-3 py-1 font-weight-bold small mb-1">
+              <i className="fas fa-star text-cyan mr-1"></i> Client Rating: {clientRating} / 5.0
             </div>
           </div>
         </Link>
 
-        {/* Buttons Bar */}
+        {/* Action Buttons Bar */}
         <div className="card-footer bg-transparent border-top border-secondary pt-2 px-2 pb-1 mt-auto">
           <div className="d-flex justify-content-between align-items-center mb-2">
             <Link
               to={`/projectData/${productId}`}
-              className="btn btn-dark btn-sm font-weight-bold text-light flex-grow-1 mr-1 text-decoration-none"
+              className="btn btn-cyan btn-sm font-weight-bold flex-grow-1 mr-1 text-decoration-none"
               style={{ textDecoration: 'none' }}
             >
               <i className="fas fa-eye mr-1"></i> Details
@@ -75,7 +75,7 @@ export function ProjectComp({ data, adminToken, onEditProduct, onDeleteProduct }
               href={livePreviewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline-dark btn-sm font-weight-bold flex-grow-1 ml-1 text-decoration-none"
+              className="btn btn-outline-violet btn-sm font-weight-bold flex-grow-1 ml-1 text-decoration-none"
               style={{ textDecoration: 'none' }}
               title="Live Preview on Instagram @javed_khan_7786"
             >
@@ -89,7 +89,7 @@ export function ProjectComp({ data, adminToken, onEditProduct, onDeleteProduct }
               {onEditProduct && (
                 <button
                   onClick={() => onEditProduct(data)}
-                  className="btn btn-warning btn-sm font-weight-bold flex-grow-1 mr-1 text-dark"
+                  className="btn btn-outline-cyan btn-sm font-weight-bold flex-grow-1 mr-1"
                 >
                   <i className="fas fa-edit mr-1"></i> Edit
                 </button>

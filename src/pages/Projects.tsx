@@ -20,7 +20,6 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
   const [filePreview, setFilePreview] = useState<string | null>(null);
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
 
-  // Fallback product list
   const initialProjects = productsList && productsList.length > 0 ? productsList : [
     { id: 'p1', _id: 'p1', name: 'Aura Studio Pro Headphones', category: 'Tech', price: 299, desc: 'High-fidelity wireless studio monitors designed by Javed Khan.', instagramLink: 'https://www.instagram.com/javed_khan_7786/', githubLink: 'https://github.com' },
     { id: 'p2', _id: 'p2', name: 'CyberWatch Ultra Edition', category: 'Smart Devices', price: 449, desc: 'Next-gen AMOLED smart tracking device with biometric sensors.', instagramLink: 'https://www.instagram.com/javed_khan_7786/', githubLink: 'https://github.com' }
@@ -148,7 +147,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
             <div className="mb-4">
               <button
                 onClick={() => setShowAddModal(true)}
-                className="btn btn-warning text-dark font-weight-bold px-4 py-2 text-uppercase shadow-sm"
+                className="btn btn-cyan font-weight-bold px-4 py-2 text-uppercase shadow-sm"
               >
                 <i className="fas fa-plus-circle mr-2"></i> Admin: Add New Product (Multer & Formik)
               </button>
@@ -174,9 +173,9 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
       {showAddModal && (
         <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.85)', zIndex: 1050 }}>
           <div className="modal-dialog modal-dialog-centered modal-lg">
-            <div className="modal-content bg-dark text-light border-warning shadow-lg">
-              <div className="modal-header border-warning py-3">
-                <h5 className="modal-title text-warning font-weight-bold">
+            <div className="modal-content bg-slate-dark text-light border-cyan shadow-lg">
+              <div className="modal-header bg-slate-card border-cyan py-3">
+                <h5 className="modal-title text-cyan font-weight-bold">
                   <i className="fas fa-file-upload mr-2"></i> Add Product (Multer Upload & Social Links)
                 </h5>
                 <button type="button" className="close text-light" onClick={() => setShowAddModal(false)}>
@@ -190,21 +189,21 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                 <form onSubmit={addFormik.handleSubmit}>
                   <div className="form-row">
                     <div className="form-group col-md-6">
-                      <label className="text-warning font-weight-bold">Product Name</label>
+                      <label className="text-cyan font-weight-bold">Product Name</label>
                       <input
                         type="text"
                         name="name"
-                        className="form-control bg-secondary text-light border-0"
+                        className="form-control bg-slate-input"
                         placeholder="e.g. Aura Studio Pro"
                         value={addFormik.values.name}
                         onChange={addFormik.handleChange}
                       />
                     </div>
                     <div className="form-group col-md-6">
-                      <label className="text-warning font-weight-bold">Category</label>
+                      <label className="text-cyan font-weight-bold">Category</label>
                       <select
                         name="category"
-                        className="form-control bg-secondary text-light border-0"
+                        className="form-control bg-slate-input"
                         value={addFormik.values.category}
                         onChange={addFormik.handleChange}
                       >
@@ -217,11 +216,11 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                   </div>
 
                   <div className="form-group">
-                    <label className="text-warning font-weight-bold">Subtitle / Tagline</label>
+                    <label className="text-cyan font-weight-bold">Subtitle / Tagline</label>
                     <input
                       type="text"
                       name="subtitle"
-                      className="form-control bg-secondary text-light border-0"
+                      className="form-control bg-slate-input"
                       placeholder="Short tagline..."
                       value={addFormik.values.subtitle}
                       onChange={addFormik.handleChange}
@@ -231,26 +230,26 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                   {/* Social Media Link Inputs */}
                   <div className="form-row">
                     <div className="form-group col-md-6">
-                      <label className="text-warning font-weight-bold">
+                      <label className="text-cyan font-weight-bold">
                         <i className="fab fa-instagram text-danger mr-1"></i> Instagram Social Link
                       </label>
                       <input
                         type="text"
                         name="instagramLink"
-                        className="form-control bg-secondary text-light border-0"
+                        className="form-control bg-slate-input"
                         placeholder="https://www.instagram.com/javed_khan_7786/"
                         value={addFormik.values.instagramLink}
                         onChange={addFormik.handleChange}
                       />
                     </div>
                     <div className="form-group col-md-6">
-                      <label className="text-warning font-weight-bold">
+                      <label className="text-cyan font-weight-bold">
                         <i className="fab fa-github text-light mr-1"></i> GitHub Project Link
                       </label>
                       <input
                         type="text"
                         name="githubLink"
-                        className="form-control bg-secondary text-light border-0"
+                        className="form-control bg-slate-input"
                         placeholder="https://github.com"
                         value={addFormik.values.githubLink}
                         onChange={addFormik.handleChange}
@@ -260,7 +259,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
 
                   {/* Multer Image File Upload */}
                   <div className="form-group">
-                    <label className="text-warning font-weight-bold">Product Image File (Multer Upload)</label>
+                    <label className="text-cyan font-weight-bold">Product Image File (Multer Upload)</label>
                     <input
                       type="file"
                       accept="image/*"
@@ -275,18 +274,18 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                   </div>
 
                   <div className="form-group">
-                    <label className="text-warning font-weight-bold">Description</label>
+                    <label className="text-cyan font-weight-bold">Description</label>
                     <textarea
                       name="description"
                       rows={3}
-                      className="form-control bg-secondary text-light border-0"
+                      className="form-control bg-slate-input"
                       placeholder="Detailed description..."
                       value={addFormik.values.description}
                       onChange={addFormik.handleChange}
                     />
                   </div>
 
-                  <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase py-2">
+                  <button type="submit" className="btn btn-cyan btn-block font-weight-bold text-uppercase py-2">
                     <i className="fas fa-cloud-upload-alt mr-1"></i> Save Product via Multer & Formik
                   </button>
                 </form>
@@ -300,9 +299,9 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
       {editingProduct && (
         <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.85)', zIndex: 1050 }}>
           <div className="modal-dialog modal-dialog-centered modal-lg">
-            <div className="modal-content bg-dark text-light border-warning shadow-lg">
-              <div className="modal-header border-warning py-3">
-                <h5 className="modal-title text-warning font-weight-bold">
+            <div className="modal-content bg-slate-dark text-light border-cyan shadow-lg">
+              <div className="modal-header bg-slate-card border-cyan py-3">
+                <h5 className="modal-title text-cyan font-weight-bold">
                   <i className="fas fa-edit mr-2"></i> Edit Product & Social Links
                 </h5>
                 <button type="button" className="close text-light" onClick={() => setEditingProduct(null)}>
@@ -314,20 +313,20 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                 <form onSubmit={editFormik.handleSubmit}>
                   <div className="form-row">
                     <div className="form-group col-md-6">
-                      <label className="text-warning font-weight-bold">Product Name</label>
+                      <label className="text-cyan font-weight-bold">Product Name</label>
                       <input
                         type="text"
                         name="name"
-                        className="form-control bg-secondary text-light border-0"
+                        className="form-control bg-slate-input"
                         value={editFormik.values.name}
                         onChange={editFormik.handleChange}
                       />
                     </div>
                     <div className="form-group col-md-6">
-                      <label className="text-warning font-weight-bold">Category</label>
+                      <label className="text-cyan font-weight-bold">Category</label>
                       <select
                         name="category"
-                        className="form-control bg-secondary text-light border-0"
+                        className="form-control bg-slate-input"
                         value={editFormik.values.category}
                         onChange={editFormik.handleChange}
                       >
@@ -340,11 +339,11 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                   </div>
 
                   <div className="form-group">
-                    <label className="text-warning font-weight-bold">Subtitle</label>
+                    <label className="text-cyan font-weight-bold">Subtitle</label>
                     <input
                       type="text"
                       name="subtitle"
-                      className="form-control bg-secondary text-light border-0"
+                      className="form-control bg-slate-input"
                       value={editFormik.values.subtitle}
                       onChange={editFormik.handleChange}
                     />
@@ -353,25 +352,25 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                   {/* Social Media Link Inputs */}
                   <div className="form-row">
                     <div className="form-group col-md-6">
-                      <label className="text-warning font-weight-bold">
+                      <label className="text-cyan font-weight-bold">
                         <i className="fab fa-instagram text-danger mr-1"></i> Instagram Social Link
                       </label>
                       <input
                         type="text"
                         name="instagramLink"
-                        className="form-control bg-secondary text-light border-0"
+                        className="form-control bg-slate-input"
                         value={editFormik.values.instagramLink}
                         onChange={editFormik.handleChange}
                       />
                     </div>
                     <div className="form-group col-md-6">
-                      <label className="text-warning font-weight-bold">
+                      <label className="text-cyan font-weight-bold">
                         <i className="fab fa-github text-light mr-1"></i> GitHub Link
                       </label>
                       <input
                         type="text"
                         name="githubLink"
-                        className="form-control bg-secondary text-light border-0"
+                        className="form-control bg-slate-input"
                         value={editFormik.values.githubLink}
                         onChange={editFormik.handleChange}
                       />
@@ -380,7 +379,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
 
                   {/* Multer Upload */}
                   <div className="form-group">
-                    <label className="text-warning font-weight-bold">Change Image File (Multer Upload)</label>
+                    <label className="text-cyan font-weight-bold">Change Image File (Multer Upload)</label>
                     <input
                       type="file"
                       accept="image/*"
@@ -390,17 +389,17 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                   </div>
 
                   <div className="form-group">
-                    <label className="text-warning font-weight-bold">Description</label>
+                    <label className="text-cyan font-weight-bold">Description</label>
                     <textarea
                       name="description"
                       rows={3}
-                      className="form-control bg-secondary text-light border-0"
+                      className="form-control bg-slate-input"
                       value={editFormik.values.description}
                       onChange={editFormik.handleChange}
                     />
                   </div>
 
-                  <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase py-2">
+                  <button type="submit" className="btn btn-cyan btn-block font-weight-bold text-uppercase py-2">
                     <i className="fas fa-save mr-1"></i> Save Product & Social Link Changes
                   </button>
                 </form>
