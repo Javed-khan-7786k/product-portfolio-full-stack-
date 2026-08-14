@@ -57,14 +57,14 @@ export function ProjDetails() {
           </div>
         </div>
 
-        {/* 2-Column Grid Layout in Harmonized Dark & Yellow Theme */}
-        <div className="card bg-dark text-light border-warning shadow-lg p-4 rounded">
+        {/* 2-Column Grid Layout in Minimal Gray (#e5e7eb / bg-gray-200) Theme */}
+        <div className="card text-dark border-0 shadow-lg p-4 rounded" style={{ backgroundColor: '#e5e7eb' }}>
           <div className="row align-items-center">
             {/* Grid Col 1: Image & Live Preview */}
             <div className="col-lg-6 col-md-12 mb-4 mb-lg-0 text-center">
               <img
                 src={imageSrc}
-                className="img-thumbnail bg-dark border-secondary shadow-sm w-100 mb-3"
+                className="img-thumbnail border-0 shadow-sm w-100 mb-3"
                 style={{ maxHeight: "420px", objectFit: "cover", borderRadius: "10px" }}
                 alt={p.name}
                 onError={(e) => {
@@ -76,7 +76,7 @@ export function ProjDetails() {
                 href={livePreviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-warning font-weight-bold text-dark btn-block py-2 text-uppercase shadow-sm"
+                className="btn btn-dark font-weight-bold btn-block py-2 text-uppercase shadow-sm"
               >
                 <i className="fab fa-instagram mr-2"></i> Live Preview on Instagram (@javed_khan_7786)
               </a>
@@ -90,31 +90,31 @@ export function ProjDetails() {
                 </span>
               </div>
 
-              <h1 className="display-4 text-warning font-weight-bold mb-1" style={{ fontSize: '2.4rem' }}>{p.name}</h1>
+              <h1 className="display-4 text-dark font-weight-bold mb-1" style={{ fontSize: '2.4rem' }}>{p.name}</h1>
               {p.subtitle && <p className="lead text-secondary mb-3">{p.subtitle}</p>}
 
               {/* Client Rating */}
-              <div className="alert alert-dark border-warning text-warning font-weight-bold mb-3 d-inline-block px-3 py-2">
-                <i className="fas fa-star text-warning mr-2"></i> Client Rating: {p.rating || 4.8} / 5.0
+              <div className="badge badge-warning text-dark font-weight-bold mb-3 px-3 py-2" style={{ fontSize: '0.95rem' }}>
+                <i className="fas fa-star text-dark mr-2"></i> Client Rating: {p.rating || 4.8} / 5.0
               </div>
 
-              <h5 className="text-warning font-weight-bold mt-2 mb-2">
+              <h5 className="text-dark font-weight-bold mt-2 mb-2">
                 <i className="fas fa-info-circle mr-2"></i> Description
               </h5>
-              <p className="text-light p-3 bg-secondary rounded mb-3" style={{ lineHeight: 1.6 }}>
+              <p className="text-dark p-3 bg-white rounded shadow-sm mb-3" style={{ lineHeight: 1.6 }}>
                 {descText}
               </p>
 
               {/* Specifications */}
               {p.features && p.features.length > 0 && (
                 <div className="mb-4">
-                  <h6 className="text-warning font-weight-bold mb-2">
+                  <h6 className="text-dark font-weight-bold mb-2">
                     <i className="fas fa-check-square mr-2"></i> Key Specifications:
                   </h6>
                   <div className="row">
                     {p.features.map((feat: string, idx: number) => (
                       <div key={idx} className="col-md-6 mb-1">
-                        <small className="text-light">
+                        <small className="text-dark font-weight-bold">
                           <i className="fas fa-angle-right text-warning mr-1"></i> {feat}
                         </small>
                       </div>
@@ -125,7 +125,7 @@ export function ProjDetails() {
 
               {/* Action Buttons */}
               <div className="d-flex gap-2 mt-3">
-                <Link to="/project" className="btn btn-outline-warning font-weight-bold px-4 py-2 text-uppercase">
+                <Link to="/project" className="btn btn-outline-dark font-weight-bold px-4 py-2 text-uppercase">
                   <i className="fas fa-arrow-left mr-2"></i> Back to Projects Catalog
                 </Link>
               </div>
