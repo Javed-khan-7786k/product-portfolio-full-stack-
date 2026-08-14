@@ -7,6 +7,8 @@ import connectDB from './config/db.js';
 import productRoutes from './routes/productRoutes.js';
 import inquiryRoutes from './routes/inquiryRoutes.js';
 import authRoutes, { seedAdminUser } from './routes/authRoutes.js';
+import skillRoutes from './routes/skillRoutes.js';
+import teamRoutes from './routes/teamRoutes.js';
 
 dotenv.config();
 
@@ -31,6 +33,8 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/inquiries', inquiryRoutes);
+app.use('/api/skills', skillRoutes);
+app.use('/api/team', teamRoutes);
 
 // Health & Info Endpoint
 app.use('/api/health', (req, res) => {
@@ -40,7 +44,7 @@ app.use('/api/health', (req, res) => {
     timestamp: new Date(),
     architecture: {
       authentication: 'JWT Role-Based Auth (jsonwebtoken & bcryptjs)',
-      orm: 'Mongoose Schemas (User, Product & Inquiry)',
+      orm: 'Mongoose Schemas (User, Product, Inquiry, Skill, Team)',
       uploadEngine: 'Multer Disk Storage (/uploads)',
       validator: 'Joi Validation Middleware',
       frontendForm: 'Formik with Yup validation'

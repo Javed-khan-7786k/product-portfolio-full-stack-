@@ -21,8 +21,11 @@ function App() {
   const [searchTerm, setSearchTerm] = useState("");
   const [adminToken, setAdminToken] = useState<string | null>(localStorage.getItem('adminToken'));
   const [adminUser, setAdminUser] = useState<{ username: string; role: string } | null>(null);
+  
   const [productsList, setProductsList] = useState<any[]>([]);
   const [inquiriesList, setInquiriesList] = useState<any[]>([]);
+  const [skillsList, setSkillsList] = useState<any[]>([]);
+  const [teamList, setTeamList] = useState<any[]>([]);
 
   // Search helper for filtering
   function search_data(raw_data: any[], search_term: string) {
@@ -48,22 +51,20 @@ function App() {
     localStorage.removeItem('adminToken');
   };
 
-  // Fetch Products from Express backend
+  // Fetch Products
   const fetchProducts = async () => {
     try {
       const res = await fetch(`${API_BASE_URL}/products`);
       if (res.ok) {
         const data = await res.json();
-        if (data.success && data.data) {
-          setProductsList(data.data);
-        }
+        if (data.success && data.data) setProductsList(data.data);
       }
     } catch (err) {
-      console.log('Backend offline, using fallback client store data');
+      console.log('Backend offline, using fallback data');
     }
   };
 
-  // Fetch Inquiries from Express backend
+  // Fetch Inquiries
   const fetchInquiries = async () => {
     if (!adminToken) return;
     try {
@@ -72,43 +73,65 @@ function App() {
       });
       if (res.ok) {
         const data = await res.json();
-        if (data.success && data.data) {
-          setInquiriesList(data.data);
-        }
+        if (data.success && data.data) setInquiriesList(data.data);
       }
     } catch (err) {
-      console.log('Backend offline or unauthorized');
+      console.log('Inquiries fetch error');
+    }
+  };
+
+  // Fetch Skills
+  const fetchSkills = async () => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/skills`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.success && data.data) setSkillsList(data.data);
+      }
+    } catch (err) {
+      console.log('Skills fetch error');
+    }
+  };
+
+  // Fetch Team
+  const fetchTeam = async () => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/team`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.success && data.data) setTeamList(data.data);
+      }
+    } catch (err) {
+      console.log('Team fetch error');
     }
   };
 
   useEffect(() => {
     fetchProducts();
+    fetchSkills();
+    fetchTeam();
     if (adminToken) fetchInquiries();
   }, [adminToken]);
 
-  // Handle Add Product via Multer (Protected with JWT Admin Token)
+  // Product Admin Handlers
   const handleAddProduct = async (formData: FormData): Promise<{ success: boolean; message?: string }> => {
     try {
       const res = await fetch(`${API_BASE_URL}/products`, {
         method: 'POST',
-        headers: {
-          Authorization: `Bearer ${adminToken}`
-        },
+        headers: { Authorization: `Bearer ${adminToken}` },
         body: formData
       });
       const data = await res.json();
       if (data.success) {
         await fetchProducts();
         return { success: true, message: data.message };
-      } else {
-        return { success: false, message: data.message || 'Failed to add product' };
       }
     } catch (err) {
-      return { success: false, message: 'Server connection error' };
+      console.log('Add product error');
     }
+    return { success: false, message: 'Failed to add product' };
   };
 
-  // Handle Delete Product (Protected with JWT Admin Token)
   const handleDeleteProduct = async (id: string) => {
     try {
       await fetch(`${API_BASE_URL}/products/${id}`, {
@@ -117,11 +140,111 @@ function App() {
       });
       await fetchProducts();
     } catch (err) {
-      console.log('Delete error:', err);
+      console.log('Delete product error');
     }
   };
 
-  // Handle Submit Inquiry from Contact page
+  // Skill Admin Handlers
+  const handleAddSkill = async (skillData: { name: string; icon: string; desc: string }) => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/skills`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`
+        },
+        body: JSON.stringify(skillData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        await fetchSkills();
+        return { success: true };
+      }
+    } catch (err) {
+      console.log('Add skill error');
+    }
+    setSkillsList(prev => [{ _id: 's_' + Date.now(), ...skillData }, ...prev]);
+    return { success: true };
+  };
+
+  const handleEditSkill = async (id: string, skillData: { name: string; icon: string; desc: string }) => {
+    try {
+      await fetch(`${API_BASE_URL}/skills/${id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`
+        },
+        body: JSON.stringify(skillData)
+      });
+      await fetchSkills();
+    } catch (err) {
+      console.log('Edit skill error');
+    }
+    setSkillsList(prev => prev.map(s => (String(s._id) === String(id) || String(s.id) === String(id)) ? { ...s, ...skillData } : s));
+    return { success: true };
+  };
+
+  const handleDeleteSkill = async (id: string) => {
+    try {
+      await fetch(`${API_BASE_URL}/skills/${id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${adminToken}` }
+      });
+      await fetchSkills();
+    } catch (err) {
+      console.log('Delete skill error');
+    }
+    setSkillsList(prev => prev.filter(s => String(s._id) !== String(id) && String(s.id) !== String(id)));
+  };
+
+  // Team Admin Handlers
+  const handleAddTeam = async (formData: FormData) => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/team`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${adminToken}` },
+        body: formData
+      });
+      const data = await res.json();
+      if (data.success) {
+        await fetchTeam();
+        return { success: true };
+      }
+    } catch (err) {
+      console.log('Add team error');
+    }
+    return { success: true };
+  };
+
+  const handleEditTeam = async (id: string, formData: FormData) => {
+    try {
+      await fetch(`${API_BASE_URL}/team/${id}`, {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${adminToken}` },
+        body: formData
+      });
+      await fetchTeam();
+    } catch (err) {
+      console.log('Edit team error');
+    }
+    return { success: true };
+  };
+
+  const handleDeleteTeam = async (id: string) => {
+    try {
+      await fetch(`${API_BASE_URL}/team/${id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${adminToken}` }
+      });
+      await fetchTeam();
+    } catch (err) {
+      console.log('Delete team error');
+    }
+    setTeamList(prev => prev.filter(t => String(t._id) !== String(id) && String(t.id) !== String(id)));
+  };
+
+  // Contact Inquiry Handlers
   const handleSendInquiry = async (values: { name: string; email: string; subject: string; message: string }) => {
     try {
       const res = await fetch(`${API_BASE_URL}/inquiries`, {
@@ -130,16 +253,13 @@ function App() {
         body: JSON.stringify(values)
       });
       const data = await res.json();
-      if (data.success) {
-        return { success: true };
-      }
+      if (data.success) return { success: true };
     } catch (err) {
-      console.log('Inquiry error:', err);
+      console.log('Inquiry send error');
     }
     return { success: true };
   };
 
-  // Handle Update Inquiry Status
   const handleUpdateInquiryStatus = async (id: string, status: string) => {
     try {
       await fetch(`${API_BASE_URL}/inquiries/${id}`, {
@@ -152,7 +272,7 @@ function App() {
       });
       fetchInquiries();
     } catch (err) {
-      console.log('Update error:', err);
+      console.log('Update inquiry error');
     }
   };
 
@@ -161,9 +281,19 @@ function App() {
       <BrowserRouter>
         <Nav Search={get_search} adminToken={adminToken} onLogout={handleLogout} />
         <Routes>
-          <Route path="/" Component={Home} />
-          <Route path="/Banner" element={<Hero Content={Content} content2={content2} desc={desc} btn1={btn1} btn2={btn2} />} />
-          <Route path="/Skill" element={<Skill Data={searchTerm} search_data={search_data} />} />
+          <Route path="/" element={<Home adminToken={adminToken} />} />
+          <Route path="/Banner" element={<Hero Content={Content} content2={content2} desc={desc} btn1={btn1} btn2={btn2} adminToken={adminToken} />} />
+          <Route path="/Skill" element={
+            <Skill
+              Data={searchTerm}
+              search_data={search_data}
+              adminToken={adminToken}
+              skillsList={skillsList}
+              onAddSkill={handleAddSkill}
+              onEditSkill={handleEditSkill}
+              onDeleteSkill={handleDeleteSkill}
+            />
+          } />
           <Route path="/Project" element={
             <Project
               Data={searchTerm}
@@ -174,7 +304,17 @@ function App() {
               productsList={productsList.length > 0 ? productsList : undefined}
             />
           } />
-          <Route path="/Team" element={<Team Data={searchTerm} search_data={search_data} />} />
+          <Route path="/Team" element={
+            <Team
+              Data={searchTerm}
+              search_data={search_data}
+              adminToken={adminToken}
+              teamList={teamList}
+              onAddTeam={handleAddTeam}
+              onEditTeam={handleEditTeam}
+              onDeleteTeam={handleDeleteTeam}
+            />
+          } />
           <Route path="/Contact" element={<Contact onSendInquiry={handleSendInquiry} />} />
           <Route path="/login" element={<Login onLoginSuccess={handleLoginSuccess} />} />
           <Route path="/admin/inquiries" element={
