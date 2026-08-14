@@ -1,3 +1,19 @@
-.textDecoration{
-    text-transform: none;
+.textDecoration {
+  text-transform: none;
+}
+
+/* Global Link & Card Hover Text Decoration Override */
+a, a:hover, a:focus, a:active,
+.card a, .card a:hover, .card a:focus,
+.navbar a, .navbar a:hover {
+  text-decoration: none !important;
+}
+
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important;
 }
