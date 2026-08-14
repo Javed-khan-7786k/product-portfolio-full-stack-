@@ -1,80 +1,79 @@
-# 🚀 Product Portfolio Full-Stack (Bootstrap UI + JWT Role-Based Auth)
+# 🚀 Full-Stack React & Express Product Portfolio
 
-> **Created & Designed by Javed Khan**  
-> 📸 Instagram: [@javed_khan_7786](https://www.instagram.com/javed_khan_7786/)  
-> 🏷️ Git Tags: `product-portfolio-frontend` (Initial Frontend Snapshot) | `product-portfolio-full-stack` (Complete Full-Stack Release)
+A modern, high-performance, full-stack product portfolio web application built with **React (TypeScript)**, **Bootstrap 4**, **Express.js**, **MongoDB (Mongoose)**, **Multer File Storage Engine**, **Formik & Yup Validation**, **Joi API Validation**, and **JWT Role-Based Admin Security**.
 
----
-
-## 🌟 Key Highlights & Architecture
-
-### 🎨 Preserved Original UI Layout & Colors
-- **Bootstrap 4 Design System**: Retains 100% of the site's original Bootstrap navigation (`navbar-dark bg-dark`), amber accents (`text-warning`), layout grids, and original pages (`Home`, `Skills`, `Projects`, `Team`, `Contact`).
-- **No Unintended UI Changes**: Preserves the original design aesthetic while integrating full-stack backend capabilities underneath.
-
-### 🔑 Hidden Admin Login & Role-Based JWT Authentication
-- **Hidden Admin Login Page (`/login`)**: Built with **Formik & Yup**, allowing admins to authenticate securely.
-- **Default Admin Credentials**:
-  - **Username**: `admin`
-  - **Password**: `admin123`
-- **JWT Authorization**: Admin operations (`POST /api/products` with Multer upload, `DELETE /api/products`, `PUT /api/inquiries/:id`) are strictly protected by Express `requireAdmin` JWT middleware (`Authorization: Bearer <token>`).
+Designed and Developed by **Javed Khan** ([@javed_khan_7786](https://www.instagram.com/javed_khan_7786/)).
 
 ---
 
-## 🛠️ Full-Stack Technology Stack
+## ✨ Features
 
-### Backend Engine (`server/`)
-1. **Node.js & Express REST Server**: Port `5000`.
-2. **Mongoose Schemas**:
-   - `User.js`: Admin & user account schema (`username`, `password` hashed with `bcryptjs`, `role`).
-   - `Product.js`: Product model schema (`name`, `subtitle`, `category`, `price`, `description`, `imageUrl`, `tags`, `features`, `stock`, `rating`, `instagramLink`).
-   - `Inquiry.js`: Client inquiry model schema (`name`, `email`, `subject`, `message`, `status`, `createdAt`).
-3. **Multer File Upload (`server/middleware/multer.js`)**: Disk storage saving product photos to `server/uploads/` with MIME type filter.
-4. **Joi Payload Validation (`server/middleware/validate.js`)**: Middlewares validating login payload (`loginJoiSchema`), product upload (`productJoiSchema`), and client contact form (`inquiryJoiSchema`).
-
-### Frontend Engine (`src/`)
-1. **React 19 & TypeScript**: Typed components and routes.
-2. **Formik & Yup**: Form state management & validation for Contact form, Login page, and Admin Multer Upload modal.
-3. **Bootstrap 4 & FontAwesome**: Original styling system with Instagram link (`https://www.instagram.com/javed_khan_7786/`).
+- **🎨 Modern Bootstrap 4 UI**: Soft 10% muted color scheme, crisp dark typography (`#111827`), amber accents (`#f59e0b`), white card containers, and smooth hover micro-animations.
+- **🔐 JWT Role-Based Admin Security**: Secured Admin Login portal (`/login`) with show/hide password toggle, auto-fill demo credentials, and JWT token authorization.
+- **🛠️ Site-Wide Admin CRUD Operations**:
+  - **Hero Banner**: Edit headline, description, and button labels live via Formik modal.
+  - **Products & Catalog**: Add and Edit products with **Multer file upload engine**, social media links (Instagram, GitHub), category filters, client rating badges, and instant Delete triggers.
+  - **Skills Catalog**: Add and Edit skills with FontAwesome icon selector and Delete triggers.
+  - **Team Members**: Add and Edit team members with **Multer profile photo upload**, social links (Instagram, GitHub, LinkedIn), and Delete triggers.
+  - **Client Inquiries Inbox**: View inquiry messages submitted via Contact page and manage status filters.
+- **📱 2-Column Grid Detail Pages**: Dynamic single-item data fetching for Product Details, Skill Details, and Team Member Details with Client Rating badges and Live Instagram Preview buttons.
+- **🛡️ 3-Tier Validation Architecture**:
+  1. **Frontend**: Formik + Yup real-time error feedback under input fields.
+  2. **Backend**: Express Joi schema validation middleware for API endpoints.
+  3. **Database**: Mongoose Schema rules (`required`, `trim`, `enum`, `default`).
 
 ---
 
-## ⚡ Quick Start Guide
+## 💻 Tech Stack
 
-### 1. Install Dependencies
+- **Frontend**: React 18, TypeScript, React Router DOM v6, Formik, Yup, Bootstrap 4, FontAwesome 5.
+- **Backend**: Node.js, Express.js REST API, Multer (Disk Storage), Joi, JSON Web Token (JWT), BcryptJS.
+- **Database**: MongoDB & Mongoose ORM.
+
+---
+
+## 🔑 Demo Credentials
+
+- **Admin Username**: `admin`
+- **Admin Password**: `admin123`
+
+---
+
+## ⚡ Quick Start & Running Locally
+
+### 1. Clone Repository
 ```bash
+git clone https://github.com/YOUR_USERNAME/product-portfolio-full-stack.git
+cd product-portfolio-full-stack
+```
+
+### 2. Install Dependencies
+```bash
+# Install frontend dependencies
 npm install
+
+# Install backend dependencies
+cd server
+npm install
+cd ..
 ```
 
-### 2. Run Express Server
+### 3. Start Backend & Frontend Servers
 ```bash
-npm run server
-# Running on http://localhost:5000
-```
+# Terminal 1: Start Express REST Backend (Port 5000)
+node server/index.js
 
-### 3. Run React Frontend
-```bash
+# Terminal 2: Start React Frontend (Vite Port 5173)
 npm run dev
-# Running on http://localhost:5173
 ```
 
 ---
 
-## 🔗 API Endpoint Reference
+## 🌐 Live Instagram Credits
 
-| Method | Endpoint | Access | Validation / Middleware |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/api/auth/login` | Public | **Joi Validation** -> **Bcrypt** -> Issues **JWT Token** |
-| `GET` | `/api/health` | Public | System Healthcheck |
-| `GET` | `/api/products` | Public | Mongoose Products List |
-| `POST` | `/api/products` | **Admin JWT** | **RequireAdmin JWT** + **Multer Upload** + **Joi Validation** |
-| `DELETE` | `/api/products/:id` | **Admin JWT** | **RequireAdmin JWT** |
-| `POST` | `/api/inquiries` | Public | **Joi Validation Middleware** |
-| `GET` | `/api/inquiries` | **Admin JWT** | **RequireAdmin JWT** |
-| `PUT` | `/api/inquiries/:id` | **Admin JWT** | **RequireAdmin JWT** (Status Update) |
+- **Developer Profile**: [Javed Khan (@javed_khan_7786)](https://www.instagram.com/javed_khan_7786/)
 
 ---
 
-## 📸 Instagram Profile
-Javed Khan Instagram:  
-👉 [https://www.instagram.com/javed_khan_7786/](https://www.instagram.com/javed_khan_7786/)
+## 📄 License
+MIT License &copy; 2026 Javed Khan.
