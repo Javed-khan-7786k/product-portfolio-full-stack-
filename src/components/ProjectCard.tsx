@@ -11,7 +11,7 @@ interface ProjectCardProps {
     description?: string;
     img?: string;
     imageUrl?: string;
-    price?: number;
+    rating?: number;
     instagramLink?: string;
   };
   adminToken?: string | null;
@@ -23,6 +23,7 @@ export function ProjectComp({ data, adminToken, onDeleteProduct }: ProjectCardPr
   const descriptionText = data.description || data.desc || 'Project details and specifications by Javed Khan.';
   const productId = data._id || data.id || 'p1';
   const livePreviewUrl = data.instagramLink || 'https://www.instagram.com/javed_khan_7786/';
+  const clientRating = data.rating || 4.8;
 
   return (
     <div className="col-lg-3 col-md-6 col-sm-10 mx-auto mb-4 d-flex align-items-stretch">
@@ -32,7 +33,7 @@ export function ProjectComp({ data, adminToken, onDeleteProduct }: ProjectCardPr
             src={imageSrc}
             className="card-img-top img-thumbnail bg-dark border-secondary"
             alt={data.name}
-            style={{ width: '100%', height: '200px', objectFit: 'cover' }}
+            style={{ width: '100%', height: '190px', objectFit: 'cover' }}
             onError={(e) => {
               (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&auto=format&fit=crop&q=80';
             }}
@@ -45,9 +46,11 @@ export function ProjectComp({ data, adminToken, onDeleteProduct }: ProjectCardPr
             <p className="text-muted small mb-2" style={{ minHeight: '38px', lineHeight: '1.4' }}>
               {descriptionText.length > 70 ? `${descriptionText.substring(0, 70)}...` : descriptionText}
             </p>
-            {data.price && (
-              <div className="text-warning font-weight-bold h5 mb-0">${data.price}</div>
-            )}
+            
+            {/* Client Rating */}
+            <div className="text-warning font-weight-bold small mb-1">
+              Client Rating: ⭐ {clientRating} / 5.0
+            </div>
           </div>
         </Link>
 
