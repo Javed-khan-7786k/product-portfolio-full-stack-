@@ -2,10 +2,10 @@ import express from 'express';
 import Product from '../models/Product.js';
 import { upload } from '../middleware/multer.js';
 import { validateProduct } from '../middleware/validate.js';
+import { requireAdmin } from '../middleware/auth.js';
 
 const router = express.Router();
 
-// Initial Mock Seed Data (used when MongoDB is initializing or in memory)
 let inMemoryProducts = [
   {
     _id: 'p1',
@@ -69,7 +69,7 @@ let inMemoryProducts = [
   }
 ];
 
-// GET /api/products
+// GET /api/products (Public)
 router.get('/', async (req, res) => {
   try {
     const products = await Product.find().sort({ createdAt: -1 });
@@ -82,7 +82,7 @@ router.get('/', async (req, res) => {
   return res.json({ success: true, count: inMemoryProducts.length, data: inMemoryProducts });
 });
 
-// GET /api/products/:id
+// GET /api/products/:id (Public)
 router.get('/:id', async (req, res) => {
   try {
     const product = await Product.findById(req.params.id);
@@ -94,12 +94,11 @@ router.get('/:id', async (req, res) => {
   return res.status(404).json({ success: false, message: 'Product not found' });
 });
 
-// POST /api/products (Multer File Upload + Joi Validation)
-router.post('/', upload.single('image'), validateProduct, async (req, res) => {
+// POST /api/products (Protected: Require Admin JWT + Multer Upload + Joi Validation)
+router.post('/', requireAdmin, upload.single('image'), validateProduct, async (req, res) => {
   try {
     const validated = req.validatedBody;
     
-    // Determine image URL from Multer upload or direct URL
     let imageUrl = validated.imageUrl || 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800&auto=format&fit=crop&q=80';
     if (req.file) {
       imageUrl = `/uploads/${req.file.filename}`;
@@ -137,8 +136,8 @@ router.post('/', upload.single('image'), validateProduct, async (req, res) => {
   }
 });
 
-// PUT /api/products/:id
-router.put('/:id', upload.single('image'), async (req, res) => {
+// PUT /api/products/:id (Protected: Require Admin JWT)
+router.put('/:id', requireAdmin, upload.single('image'), async (req, res) => {
   try {
     let updateData = { ...req.body };
     if (req.file) {
@@ -161,8 +160,8 @@ router.put('/:id', upload.single('image'), async (req, res) => {
   }
 });
 
-// DELETE /api/products/:id
-router.delete('/:id', async (req, res) => {
+// DELETE /api/products/:id (Protected: Require Admin JWT)
+router.delete('/:id', requireAdmin, async (req, res) => {
   try {
     try {
       await Product.findByIdAndDelete(req.params.id);

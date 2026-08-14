@@ -1,6 +1,7 @@
 import express from 'express';
 import Inquiry from '../models/Inquiry.js';
 import { validateInquiry } from '../middleware/validate.js';
+import { requireAdmin } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -10,7 +11,7 @@ let inMemoryInquiries = [
     name: 'Sarah Connor',
     email: 'sarah@designstudio.io',
     subject: 'Custom UI Kit Order Request',
-    message: 'Hello Javed! I saw your portfolio and loved the Nova Pro UI Kit. Can we license it for an enterprise team of 20 designers?',
+    message: 'Hello Javed! I saw your Instagram (@javed_khan_7786) and loved the Nova Pro UI Kit. Can we license it for our design studio team?',
     status: 'New',
     createdAt: new Date(Date.now() - 3600000 * 4)
   },
@@ -25,8 +26,8 @@ let inMemoryInquiries = [
   }
 ];
 
-// GET /api/inquiries
-router.get('/', async (req, res) => {
+// GET /api/inquiries (Protected: Require Admin JWT)
+router.get('/', requireAdmin, async (req, res) => {
   try {
     const inquiries = await Inquiry.find().sort({ createdAt: -1 });
     if (inquiries && inquiries.length > 0) {
@@ -38,7 +39,7 @@ router.get('/', async (req, res) => {
   return res.json({ success: true, count: inMemoryInquiries.length, data: inMemoryInquiries });
 });
 
-// POST /api/inquiries (Joi Validated)
+// POST /api/inquiries (Public: Joi Validated)
 router.post('/', validateInquiry, async (req, res) => {
   try {
     const validated = req.validatedBody;
@@ -69,8 +70,8 @@ router.post('/', validateInquiry, async (req, res) => {
   }
 });
 
-// PUT /api/inquiries/:id (Update status)
-router.put('/:id', async (req, res) => {
+// PUT /api/inquiries/:id (Protected: Require Admin JWT)
+router.put('/:id', requireAdmin, async (req, res) => {
   try {
     const { status } = req.body;
     try {

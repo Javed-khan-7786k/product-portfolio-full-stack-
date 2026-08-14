@@ -1,103 +1,80 @@
 import React from 'react';
-import { ShoppingBag, ShieldCheck, Search, Sparkles } from 'lucide-react';
-
-export const InstagramIcon: React.FC<{ size?: number }> = ({ size = 16 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-  </svg>
-);
+import { Link } from 'react-router-dom';
 
 interface NavbarProps {
-  mode: 'client' | 'admin';
-  setMode: (mode: 'client' | 'admin') => void;
-  searchTerm: string;
-  setSearchTerm: (term: string) => void;
+  Search?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  adminToken?: string | null;
+  onLogout?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ mode, setMode, searchTerm, setSearchTerm }) => {
+export function Navbar({ Search, adminToken, onLogout }: NavbarProps) {
+  const Text = "transparent";
+
   return (
-    <header className="app-navbar">
-      <div className="nav-container">
-        {/* Brand Logo */}
-        <div className="brand-logo">
-          <Sparkles size={24} style={{ color: '#06b6d4' }} />
-          <span>JAVED KHAN</span>
-          <span style={{ fontSize: '0.75rem', opacity: 0.65, fontWeight: 500, letterSpacing: '1px' }}>
-            PORTFOLIO
-          </span>
-        </div>
+    <header className="fixed-top">
+      <nav className="navbar navbar-expand-md navbar-dark bg-dark">
+        <Link to="/" className="navbar-brand">
+          <i className="fas fa-child text-warning fa-2x"></i>
+        </Link>
 
-        {/* Search Bar */}
-        <div style={{ position: 'relative', flex: '1', maxWidth: '380px' }}>
-          <Search
-            size={16}
-            style={{
-              position: 'absolute',
-              left: '12px',
-              top: '50%',
-              transform: 'translateY(-50%)',
-              color: '#9ca3af'
-            }}
-          />
-          <input
-            type="text"
-            placeholder="Search products, tech, design..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            style={{
-              width: '100%',
-              boxSizing: 'border-box',
-              padding: '0.45rem 1rem 0.45rem 2.4rem',
-              background: 'rgba(255, 255, 255, 0.05)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              borderRadius: '20px',
-              color: '#fff',
-              fontSize: '0.85rem'
-            }}
-          />
-        </div>
+        <button type="button" className="navbar-toggler" data-toggle="collapse" data-target="#nav">
+          <span className="navbar-toggler-icon"></span>
+        </button>
 
-        {/* View Mode Toggle (Client vs Admin) */}
-        <div className="mode-badge-toggle">
-          <button
-            className={`mode-btn ${mode === 'client' ? 'active' : ''}`}
-            onClick={() => setMode('client')}
-          >
-            <ShoppingBag size={14} /> Client Store
-          </button>
-          <button
-            className={`mode-btn ${mode === 'admin' ? 'active' : ''}`}
-            onClick={() => setMode('admin')}
-          >
-            <ShieldCheck size={14} /> Admin Portal
-          </button>
-        </div>
+        <div className="collapse navbar-collapse" id="nav">
+          <ul className="navbar-nav ml-auto align-items-center">
+            <li className="nav-item">
+              <Link className="nav-link text-light text-uppercase font-weight-bold px-3" to="/">Home</Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link text-light text-uppercase font-weight-bold px-3" to="/skill">Skills</Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link text-light text-uppercase font-weight-bold px-3" style={{ backgroundColor: Text }} to="/project">Projects</Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link text-light text-uppercase font-weight-bold px-3" to="/team">Team</Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link text-light text-uppercase font-weight-bold px-3" to="/contact">Contact</Link>
+            </li>
 
-        {/* Instagram Profile Button */}
-        <a
-          href="https://www.instagram.com/javed_khan_7786/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="instagram-btn"
-          title="Visit @javed_khan_7786 on Instagram"
-        >
-          <InstagramIcon size={16} />
-          <span>@javed_khan_7786</span>
-        </a>
-      </div>
+            {/* Admin Badge & Logout when logged in */}
+            {adminToken && (
+              <li className="nav-item ml-2">
+                <span className="badge badge-warning text-dark px-2 py-1 mr-2" style={{ fontSize: '0.75rem' }}>
+                  <i className="fas fa-user-shield mr-1"></i> Admin Session
+                </span>
+                <button
+                  onClick={onLogout}
+                  className="btn btn-outline-danger btn-sm text-uppercase font-weight-bold"
+                  style={{ fontSize: '0.75rem' }}
+                >
+                  Logout
+                </button>
+              </li>
+            )}
+          </ul>
+
+          <form className="form-inline ml-3" onSubmit={(e) => e.preventDefault()}>
+            <div className="input-group">
+              <input
+                type="text"
+                placeholder="Search"
+                className="form-control"
+                onChange={(e) => Search && Search(e)}
+              />
+              <div className="input-group-append">
+                <button type="button" className="btn btn-warning">
+                  <i className="fas fa-search text-dark"></i>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </nav>
     </header>
   );
-};
+}
 
 export default Navbar;

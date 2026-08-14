@@ -42,9 +42,19 @@ export const inquiryJoiSchema = Joi.object({
   })
 });
 
+// Login Joi Validation Schema
+export const loginJoiSchema = Joi.object({
+  username: Joi.string().trim().min(3).required().messages({
+    'string.empty': 'Username is required',
+    'string.min': 'Username must be at least 3 characters'
+  }),
+  password: Joi.string().trim().min(4).required().messages({
+    'string.empty': 'Password is required'
+  })
+});
+
 // Validation Middlewares
 export const validateProduct = (req, res, next) => {
-  // Parse tags/features if passed as JSON string from multipart form
   let bodyToValidate = { ...req.body };
   if (typeof bodyToValidate.tags === 'string') {
     try { bodyToValidate.tags = JSON.parse(bodyToValidate.tags); } catch { bodyToValidate.tags = bodyToValidate.tags.split(','); }
@@ -76,6 +86,20 @@ export const validateInquiry = (req, res, next) => {
     return res.status(400).json({
       success: false,
       message: 'Joi Validation Error',
+      errors: errorDetails
+    });
+  }
+  req.validatedBody = value;
+  next();
+};
+
+export const validateLogin = (req, res, next) => {
+  const { error, value } = loginJoiSchema.validate(req.body, { abortEarly: false });
+  if (error) {
+    const errorDetails = error.details.map(detail => detail.message);
+    return res.status(400).json({
+      success: false,
+      message: 'Joi Login Validation Error',
       errors: errorDetails
     });
   }

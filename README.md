@@ -1,52 +1,41 @@
-# 🚀 Product Portfolio Full-Stack (Admin & Client Version)
+# 🚀 Product Portfolio Full-Stack (Bootstrap UI + JWT Role-Based Auth)
 
 > **Created & Designed by Javed Khan**  
 > 📸 Instagram: [@javed_khan_7786](https://www.instagram.com/javed_khan_7786/)  
-> 🏷️ Git Tags: `product-portfolio-frontend` (Initial Old Frontend Snapshot) | `product-portfolio-full-stack` (Complete Full-Stack Application)
+> 🏷️ Git Tags: `product-portfolio-frontend` (Initial Frontend Snapshot) | `product-portfolio-full-stack` (Complete Full-Stack Release)
 
 ---
 
-## 🌟 Overview
+## 🌟 Key Highlights & Architecture
 
-A modern, production-grade **Full-Stack Product Portfolio Application** featuring dual **Client Storefront** and **Admin Management Console** versions. 
+### 🎨 Preserved Original UI Layout & Colors
+- **Bootstrap 4 Design System**: Retains 100% of the site's original Bootstrap navigation (`navbar-dark bg-dark`), amber accents (`text-warning`), layout grids, and original pages (`Home`, `Skills`, `Projects`, `Team`, `Contact`).
+- **No Unintended UI Changes**: Preserves the original design aesthetic while integrating full-stack backend capabilities underneath.
 
-Built with a **Node.js/Express** REST API backend powered by **Mongoose Schemas**, **Multer Disk File Uploads**, **Joi Validation Middleware**, and a **React + Formik** glassmorphic frontend UI.
+### 🔑 Hidden Admin Login & Role-Based JWT Authentication
+- **Hidden Admin Login Page (`/login`)**: Built with **Formik & Yup**, allowing admins to authenticate securely.
+- **Default Admin Credentials**:
+  - **Username**: `admin`
+  - **Password**: `admin123`
+- **JWT Authorization**: Admin operations (`POST /api/products` with Multer upload, `DELETE /api/products`, `PUT /api/inquiries/:id`) are strictly protected by Express `requireAdmin` JWT middleware (`Authorization: Bearer <token>`).
 
 ---
 
-## 🛠️ Technology Stack Breakdown
+## 🛠️ Full-Stack Technology Stack
 
-### Backend Services (`server/`)
-1. **Node.js & Express**: High-performance HTTP REST API server running on port `5000`.
+### Backend Engine (`server/`)
+1. **Node.js & Express REST Server**: Port `5000`.
 2. **Mongoose Schemas**:
-   - `Product.js`: Product model (`name`, `subtitle`, `category`, `price`, `description`, `imageUrl`, `tags`, `features`, `stock`, `rating`, `instagramLink`).
-   - `Inquiry.js`: Customer inquiry model (`name`, `email`, `subject`, `message`, `status`, `createdAt`).
-3. **Multer File Upload (`server/middleware/multer.js`)**: Disk storage engine saving uploaded product photos to `server/uploads/` with MIME type filtering (JPEG, PNG, WEBP).
-4. **Joi Validation Middleware (`server/middleware/validate.js`)**: Robust payload validation for product creation (`productJoiSchema`) and customer inquiries (`inquiryJoiSchema`).
+   - `User.js`: Admin & user account schema (`username`, `password` hashed with `bcryptjs`, `role`).
+   - `Product.js`: Product model schema (`name`, `subtitle`, `category`, `price`, `description`, `imageUrl`, `tags`, `features`, `stock`, `rating`, `instagramLink`).
+   - `Inquiry.js`: Client inquiry model schema (`name`, `email`, `subject`, `message`, `status`, `createdAt`).
+3. **Multer File Upload (`server/middleware/multer.js`)**: Disk storage saving product photos to `server/uploads/` with MIME type filter.
+4. **Joi Payload Validation (`server/middleware/validate.js`)**: Middlewares validating login payload (`loginJoiSchema`), product upload (`productJoiSchema`), and client contact form (`inquiryJoiSchema`).
 
-### Frontend Application (`src/`)
-1. **React 19 & TypeScript**: Component-driven SPA with strict type safety.
-2. **Formik & Yup**: Form state management and schema validation for:
-   - Client Inquiry & Project Request Form.
-   - Admin Product Creation Modal with **Multer Image File Picker**.
-3. **Glassmorphism CSS Design**: Custom dark-mode theme featuring neon gradients, animated cards, backdrop blurs, and responsive tables.
-4. **Instagram Profile Integration**: Direct media links and creator cards connecting to [@javed_khan_7786](https://www.instagram.com/javed_khan_7786/).
-
----
-
-## 💻 Dual Interface Modes
-
-### 🛒 Client Version (Visitor Showcase)
-- **Hero Banner**: Highlights creator profile card for Javed Khan with avatar and Instagram link (`@javed_khan_7786`).
-- **Product Catalog**: Category filtering (Tech, UI/UX Design, Smart Devices, Accessories, Software), search bar, and rating indicators.
-- **Interactive Details Modal**: High-res gallery preview, spec sheet, inventory stock count, and direct inquiry trigger.
-- **Formik Project Request Form**: Client contact form validated with Formik + Yup on frontend and Joi on Express backend.
-
-### 🛡️ Admin Version (Management Console)
-- **Analytics Overview**: Live metrics for Total Products, Active Categories, Inquiries Received, and Inventory Value ($).
-- **Product Directory Table**: View all products, search, stock levels, and delete products.
-- **Multer Product Upload Modal**: Powered by Formik, allows admins to upload product photos directly from local disk to the server's `uploads/` directory.
-- **Inquiries Inbox**: Manage client inquiries and update response status (`New`, `In Progress`, `Resolved`).
+### Frontend Engine (`src/`)
+1. **React 19 & TypeScript**: Typed components and routes.
+2. **Formik & Yup**: Form state management & validation for Contact form, Login page, and Admin Multer Upload modal.
+3. **Bootstrap 4 & FontAwesome**: Original styling system with Instagram link (`https://www.instagram.com/javed_khan_7786/`).
 
 ---
 
@@ -57,35 +46,35 @@ Built with a **Node.js/Express** REST API backend powered by **Mongoose Schemas*
 npm install
 ```
 
-### 2. Run Express Backend Server
+### 2. Run Express Server
 ```bash
 npm run server
-# Server will launch on http://localhost:5000
-# Uploaded files served statically at http://localhost:5000/uploads
+# Running on http://localhost:5000
 ```
 
-### 3. Run Frontend Development App
+### 3. Run React Frontend
 ```bash
 npm run dev
-# React Vite App will launch on http://localhost:5173
+# Running on http://localhost:5173
 ```
 
 ---
 
 ## 🔗 API Endpoint Reference
 
-| Method | Endpoint | Description | Validation / Middleware |
+| Method | Endpoint | Access | Validation / Middleware |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/health` | Server & Database Healthcheck | Public |
-| `GET` | `/api/products` | Fetch all products | Mongoose / Fallback |
-| `POST` | `/api/products` | Create product + file upload | **Multer Upload** + **Joi Validation** |
-| `PUT` | `/api/products/:id` | Update product details | Multer Upload |
-| `DELETE` | `/api/products/:id` | Delete product | Mongoose |
-| `GET` | `/api/inquiries` | List customer inquiries | Public / Admin |
-| `POST` | `/api/inquiries` | Submit client inquiry | **Joi Validation Middleware** |
+| `POST` | `/api/auth/login` | Public | **Joi Validation** -> **Bcrypt** -> Issues **JWT Token** |
+| `GET` | `/api/health` | Public | System Healthcheck |
+| `GET` | `/api/products` | Public | Mongoose Products List |
+| `POST` | `/api/products` | **Admin JWT** | **RequireAdmin JWT** + **Multer Upload** + **Joi Validation** |
+| `DELETE` | `/api/products/:id` | **Admin JWT** | **RequireAdmin JWT** |
+| `POST` | `/api/inquiries` | Public | **Joi Validation Middleware** |
+| `GET` | `/api/inquiries` | **Admin JWT** | **RequireAdmin JWT** |
+| `PUT` | `/api/inquiries/:id` | **Admin JWT** | **RequireAdmin JWT** (Status Update) |
 
 ---
 
 ## 📸 Instagram Profile
-Check out Javed Khan on Instagram:  
+Javed Khan Instagram:  
 👉 [https://www.instagram.com/javed_khan_7786/](https://www.instagram.com/javed_khan_7786/)
