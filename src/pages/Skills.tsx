@@ -92,7 +92,7 @@ export function Skills({
           <div className="col-lg-12 mt-5 pt-4 text-center mb-3">
             <h1 className="display-3 text-capitalize text-warning">skills</h1>
             <p className="lead text-secondary">
-              Core Technical Skills & Capabilities by Javed Khan (
+              Core Technical Capabilities & Skills built by Javed Khan (
               <a
                 href="https://www.instagram.com/javed_khan_7786/"
                 target="_blank"

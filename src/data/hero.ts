@@ -1,5 +1,5 @@
-export const Content="pure bootstrap";
-export const content2="website";
-export const desc="Lorem ipsum dolor sit amet consectetur adipisicing elit."
-export const btn1="press here"
-export const btn2="press here"
+export const Content = "Full-Stack React & Express";
+export const content2 = "Product Portfolio";
+export const desc = "High-performance web applications built with Mongoose Schemas, Multer file upload engine, Joi validation, Formik forms & JWT security by Javed Khan.";
+export const btn1 = "Explore Projects";
+export const btn2 = "Instagram Profile";

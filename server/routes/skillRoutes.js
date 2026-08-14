@@ -23,6 +23,25 @@ router.get('/', async (req, res) => {
   return res.json({ success: true, count: inMemorySkills.length, data: inMemorySkills });
 });
 
+// GET /api/skills/:id (Public - Dynamic Single Skill Fetch)
+router.get('/:id', async (req, res) => {
+  const { id } = req.params;
+  try {
+    const skillItem = await Skill.findById(id);
+    if (skillItem) {
+      return res.json({ success: true, data: skillItem });
+    }
+  } catch (err) {
+    // Fallback search
+  }
+
+  const found = inMemorySkills.find(s => String(s._id) === String(id) || String(s.id) === String(id));
+  if (found) {
+    return res.json({ success: true, data: found });
+  }
+  return res.status(404).json({ success: false, message: 'Skill not found' });
+});
+
 // POST /api/skills (Protected: Require Admin JWT)
 router.post('/', requireAdmin, async (req, res) => {
   try {

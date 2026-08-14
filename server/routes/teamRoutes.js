@@ -48,6 +48,25 @@ router.get('/', async (req, res) => {
   return res.json({ success: true, count: inMemoryTeam.length, data: inMemoryTeam });
 });
 
+// GET /api/team/:id (Public - Dynamic Single Team Fetch)
+router.get('/:id', async (req, res) => {
+  const { id } = req.params;
+  try {
+    const teamMember = await Team.findById(id);
+    if (teamMember) {
+      return res.json({ success: true, data: teamMember });
+    }
+  } catch (err) {
+    // Fallback search
+  }
+
+  const found = inMemoryTeam.find(t => String(t._id) === String(id) || String(t.id) === String(id));
+  if (found) {
+    return res.json({ success: true, data: found });
+  }
+  return res.status(404).json({ success: false, message: 'Team member not found' });
+});
+
 // POST /api/team (Protected: Require Admin JWT + Multer Upload)
 router.post('/', requireAdmin, upload.single('image'), async (req, res) => {
   try {

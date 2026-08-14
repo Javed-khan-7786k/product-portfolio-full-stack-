@@ -1,10 +1,46 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { skill as skillData } from "../data/skills";
 
 export function SkillDetails() {
   const { id } = useParams<{ id: string }>();
-  const foundSkill = skillData.find((t) => String(t.id) === String(id) || String((t as any)._id) === String(id)) || skillData[0];
+  const [skillItem, setSkillItem] = useState<any>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    let found = skillData.find((t) => String(t.id) === String(id) || String((t as any)._id) === String(id));
+
+    if (!found && id) {
+      fetch(`http://localhost:5000/api/skills/${id}`)
+        .then(res => res.json())
+        .then(resData => {
+          if (resData.success && resData.data) {
+            setSkillItem(resData.data);
+          } else {
+            setSkillItem(skillData[0]);
+          }
+          setLoading(false);
+        })
+        .catch(() => {
+          setSkillItem(skillData[0]);
+          setLoading(false);
+        });
+    } else {
+      setSkillItem(found || skillData[0]);
+      setLoading(false);
+    }
+  }, [id]);
+
+  if (loading) {
+    return (
+      <div className="container mt-5 pt-5 text-center text-warning" style={{ minHeight: '60vh' }}>
+        <i className="fas fa-spinner fa-spin fa-3x mb-3"></i>
+        <h3>Loading Skill Details...</h3>
+      </div>
+    );
+  }
+
+  const foundSkill = skillItem || skillData[0];
   const livePreviewUrl = "https://www.instagram.com/javed_khan_7786/";
 
   return (
@@ -19,13 +55,13 @@ export function SkillDetails() {
           </div>
         </div>
 
-        {/* 2-Column Grid Layout Matching ProjectDetails */}
+        {/* 2-Column Grid Layout */}
         <div className="card bg-white text-dark border shadow-lg p-4 rounded">
           <div className="row align-items-center">
             {/* Grid Col 1: Icon Box & Live Preview */}
             <div className="col-lg-6 col-md-12 mb-4 mb-lg-0 text-center">
               <div className="img-thumbnail bg-light border-0 shadow-sm w-100 mb-3 py-5 rounded" style={{ minHeight: '280px' }}>
-                <i className={`fas ${foundSkill.icon} fa-7x text-warning mt-4`}></i>
+                <i className={`fas ${foundSkill.icon || 'fa-desktop'} fa-7x text-warning mt-4`}></i>
               </div>
 
               <a
@@ -49,7 +85,7 @@ export function SkillDetails() {
               <h1 className="display-4 text-dark font-weight-bold mb-1" style={{ fontSize: '2.4rem', color: '#111827' }}>
                 {foundSkill.name}
               </h1>
-              <p className="lead text-secondary mb-3">Core Expertise by Javed Khan</p>
+              <p className="lead text-secondary mb-3">Core Technical Capability by Javed Khan</p>
 
               {/* Client Rating */}
               <div className="badge badge-warning text-dark font-weight-bold mb-3 px-3 py-2" style={{ backgroundColor: '#fff3cd', color: '#856404', border: '1px solid #ffeeba', fontSize: '0.95rem' }}>

@@ -1,10 +1,46 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { TeamData } from "../data/team";
 
 export function TeamDetails() {
   const { id } = useParams<{ id: string }>();
-  const member = TeamData.find((t) => String(t.id) === String(id) || String((t as any)._id) === String(id)) || TeamData[0];
+  const [teamMember, setTeamMember] = useState<any>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    let found = TeamData.find((t) => String(t.id) === String(id) || String((t as any)._id) === String(id));
+
+    if (!found && id) {
+      fetch(`http://localhost:5000/api/team/${id}`)
+        .then(res => res.json())
+        .then(resData => {
+          if (resData.success && resData.data) {
+            setTeamMember(resData.data);
+          } else {
+            setTeamMember(TeamData[0]);
+          }
+          setLoading(false);
+        })
+        .catch(() => {
+          setTeamMember(TeamData[0]);
+          setLoading(false);
+        });
+    } else {
+      setTeamMember(found || TeamData[0]);
+      setLoading(false);
+    }
+  }, [id]);
+
+  if (loading) {
+    return (
+      <div className="container mt-5 pt-5 text-center text-warning" style={{ minHeight: '60vh' }}>
+        <i className="fas fa-spinner fa-spin fa-3x mb-3"></i>
+        <h3>Loading Team Member Details...</h3>
+      </div>
+    );
+  }
+
+  const member = teamMember || TeamData[0];
   const instagramUrl = (member as any).instagramLink || "https://www.instagram.com/javed_khan_7786/";
 
   return (
@@ -19,7 +55,7 @@ export function TeamDetails() {
           </div>
         </div>
 
-        {/* 2-Column Grid Layout Matching ProjectDetails */}
+        {/* 2-Column Grid Layout */}
         <div className="card bg-white text-dark border shadow-lg p-4 rounded">
           <div className="row align-items-center">
             {/* Grid Col 1: Member Photo & Live Preview */}

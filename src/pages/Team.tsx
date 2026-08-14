@@ -133,7 +133,7 @@ export function Team({
         <div className="col-lg-12 text-center mb-3">
           <h1 className="display-3 text-capitalize text-warning">Team</h1>
           <p className="lead text-secondary">
-            Creative Warriors & Engineers led by Javed Khan (
+            Creative Engineers & Full-Stack Contributors led by Javed Khan (
             <a
               href="https://www.instagram.com/javed_khan_7786/"
               target="_blank"
