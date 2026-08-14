@@ -97,7 +97,7 @@ export function Skills({
                 href="https://www.instagram.com/javed_khan_7786/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-danger font-weight-bold"
+                className="text-warning font-weight-bold"
               >
                 @javed_khan_7786
               </a>
