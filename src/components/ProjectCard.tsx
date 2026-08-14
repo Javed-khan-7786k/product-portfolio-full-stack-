@@ -27,7 +27,7 @@ export function ProjectComp({ data, adminToken, onDeleteProduct }: ProjectCardPr
 
   return (
     <div className="col-lg-3 col-md-6 col-sm-10 mx-auto mb-4 d-flex align-items-stretch">
-      <div className="card bg-dark text-light border-secondary shadow-sm rounded w-100 d-flex flex-column p-2">
+      <div className="card bg-dark text-light border-warning shadow-sm rounded w-100 d-flex flex-column p-2">
         <Link to={`/projectData/${productId}`} className="text-decoration-none">
           <img
             src={imageSrc}
@@ -47,14 +47,14 @@ export function ProjectComp({ data, adminToken, onDeleteProduct }: ProjectCardPr
               {descriptionText.length > 70 ? `${descriptionText.substring(0, 70)}...` : descriptionText}
             </p>
             
-            {/* Client Rating */}
-            <div className="text-warning font-weight-bold small mb-1">
-              Client Rating: ⭐ {clientRating} / 5.0
+            {/* Unified Client Rating Badge */}
+            <div className="badge badge-outline border border-warning text-warning px-3 py-1 font-weight-bold small mb-1">
+              <i className="fas fa-star text-warning mr-1"></i> Client Rating: {clientRating} / 5.0
             </div>
           </div>
         </Link>
 
-        {/* Buttons Bar */}
+        {/* Action Buttons with Unified Amber Yellow Palette */}
         <div className="card-footer bg-transparent border-top border-secondary pt-2 px-2 pb-1 mt-auto">
           <div className="d-flex justify-content-between align-items-center mb-2">
             <Link
@@ -68,7 +68,7 @@ export function ProjectComp({ data, adminToken, onDeleteProduct }: ProjectCardPr
               href={livePreviewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline-danger btn-sm font-weight-bold flex-grow-1 ml-1"
+              className="btn btn-outline-warning btn-sm font-weight-bold flex-grow-1 ml-1"
               title="Live Preview on Instagram @javed_khan_7786"
             >
               <i className="fab fa-instagram mr-1"></i> Live
@@ -79,7 +79,7 @@ export function ProjectComp({ data, adminToken, onDeleteProduct }: ProjectCardPr
           {adminToken && onDeleteProduct && data._id && (
             <button
               onClick={() => onDeleteProduct(data._id!)}
-              className="btn btn-outline-danger btn-sm w-100 font-weight-bold"
+              className="btn btn-outline-warning btn-sm w-100 font-weight-bold"
             >
               <i className="fas fa-trash-alt mr-1"></i> Delete Product
             </button>

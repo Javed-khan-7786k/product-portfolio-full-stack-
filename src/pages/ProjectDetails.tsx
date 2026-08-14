@@ -8,18 +8,16 @@ export function ProjDetails() {
   const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
-    // Search local JSON first
     let found = (Project as any[]).find((t: any) => String(t.id) === String(id) || String(t._id) === String(id));
 
     if (!found && id) {
-      // Try fetching from Express REST API
       fetch(`http://localhost:5000/api/products/${id}`)
         .then(res => res.json())
         .then(resData => {
           if (resData.success && resData.data) {
             setProductData(resData.data);
           } else {
-            setProductData(Project[1]); // Default to CyberWatch if not found
+            setProductData(Project[1]);
           }
           setLoading(false);
         })
@@ -42,7 +40,7 @@ export function ProjDetails() {
     );
   }
 
-  const p = productData || Project[1]; // CyberWatch Ultra Edition fallback
+  const p = productData || Project[1];
   const imageSrc = p.imageUrl || p.img || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=80";
   const descText = p.description || p.desc || "Ultra-durable sapphire glass smart watch featuring bio-metric tracking, built-in GPS, cellular connectivity, and custom watch faces by Javed Khan.";
   const livePreviewUrl = p.instagramLink || "https://www.instagram.com/javed_khan_7786/";
@@ -50,7 +48,7 @@ export function ProjDetails() {
   return (
     <div className="container-fluid mt-5 pt-4 mb-5" style={{ minHeight: '80vh' }}>
       <div className="container">
-        {/* Back Link Top Bar */}
+        {/* Back Link */}
         <div className="row mb-3">
           <div className="col-12">
             <Link to="/project" className="text-warning text-decoration-none font-weight-bold">
@@ -59,10 +57,10 @@ export function ProjDetails() {
           </div>
         </div>
 
-        {/* 2-Column Grid Layout for Details Page */}
+        {/* 2-Column Grid Layout in Harmonized Dark & Yellow Theme */}
         <div className="card bg-dark text-light border-warning shadow-lg p-4 rounded">
           <div className="row align-items-center">
-            {/* Left Column (Grid Col 1): Image & Live Preview */}
+            {/* Grid Col 1: Image & Live Preview */}
             <div className="col-lg-6 col-md-12 mb-4 mb-lg-0 text-center">
               <img
                 src={imageSrc}
@@ -78,13 +76,13 @@ export function ProjDetails() {
                 href={livePreviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-danger font-weight-bold btn-block py-2 text-uppercase shadow-sm"
+                className="btn btn-warning font-weight-bold text-dark btn-block py-2 text-uppercase shadow-sm"
               >
                 <i className="fab fa-instagram mr-2"></i> Live Preview on Instagram (@javed_khan_7786)
               </a>
             </div>
 
-            {/* Right Column (Grid Col 2): Info, Client Rating, Specs, Actions */}
+            {/* Grid Col 2: Info, Client Rating, Specifications, Actions */}
             <div className="col-lg-6 col-md-12">
               <div className="mb-2">
                 <span className="badge badge-warning text-dark font-weight-bold px-3 py-2 mr-2" style={{ fontSize: '0.85rem' }}>
@@ -95,9 +93,9 @@ export function ProjDetails() {
               <h1 className="display-4 text-warning font-weight-bold mb-1" style={{ fontSize: '2.4rem' }}>{p.name}</h1>
               {p.subtitle && <p className="lead text-secondary mb-3">{p.subtitle}</p>}
 
-              {/* Client Rating Badge */}
+              {/* Client Rating */}
               <div className="alert alert-dark border-warning text-warning font-weight-bold mb-3 d-inline-block px-3 py-2">
-                <i className="fas fa-star text-warning mr-2"></i> Client Rating: ⭐ {p.rating || 4.8} / 5.0
+                <i className="fas fa-star text-warning mr-2"></i> Client Rating: {p.rating || 4.8} / 5.0
               </div>
 
               <h5 className="text-warning font-weight-bold mt-2 mb-2">
@@ -107,7 +105,7 @@ export function ProjDetails() {
                 {descText}
               </p>
 
-              {/* Key Specifications */}
+              {/* Specifications */}
               {p.features && p.features.length > 0 && (
                 <div className="mb-4">
                   <h6 className="text-warning font-weight-bold mb-2">
