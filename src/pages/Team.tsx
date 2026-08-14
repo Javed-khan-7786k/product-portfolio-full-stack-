@@ -31,12 +31,15 @@ export function Team({
   const teamToDisplay = teamList && teamList.length > 0 ? teamList : initialTeamData;
   const filtered_data = search_data(teamToDisplay, Data);
 
-  // Formik for Add Team Member (with Multer file upload)
+  // Formik for Add Team Member (with Multer file upload & Social Media Links)
   const addFormik = useFormik({
     initialValues: {
       name: '',
       role: 'Developer',
-      desc: ''
+      desc: '',
+      instagramLink: 'https://www.instagram.com/javed_khan_7786/',
+      githubLink: 'https://github.com',
+      linkedinLink: 'https://linkedin.com'
     },
     validationSchema: Yup.object({
       name: Yup.string().required('Name is required'),
@@ -49,6 +52,9 @@ export function Team({
         formData.append('name', values.name);
         formData.append('role', values.role);
         formData.append('desc', values.desc);
+        formData.append('instagramLink', values.instagramLink);
+        formData.append('githubLink', values.githubLink);
+        formData.append('linkedinLink', values.linkedinLink);
         if (selectedFile) {
           formData.append('image', selectedFile);
         }
@@ -62,13 +68,16 @@ export function Team({
     }
   });
 
-  // Formik for Edit Team Member
+  // Formik for Edit Team Member (with Multer & Social Media Links)
   const editFormik = useFormik({
     enableReinitialize: true,
     initialValues: {
       name: editingMember?.name || '',
       role: editingMember?.role || 'Developer',
-      desc: editingMember?.desc || ''
+      desc: editingMember?.desc || '',
+      instagramLink: editingMember?.instagramLink || 'https://www.instagram.com/javed_khan_7786/',
+      githubLink: editingMember?.githubLink || 'https://github.com',
+      linkedinLink: editingMember?.linkedinLink || 'https://linkedin.com'
     },
     validationSchema: Yup.object({
       name: Yup.string().required('Name is required'),
@@ -82,6 +91,9 @@ export function Team({
         formData.append('name', values.name);
         formData.append('role', values.role);
         formData.append('desc', values.desc);
+        formData.append('instagramLink', values.instagramLink);
+        formData.append('githubLink', values.githubLink);
+        formData.append('linkedinLink', values.linkedinLink);
         if (selectedFile) {
           formData.append('image', selectedFile);
         }
@@ -140,7 +152,7 @@ export function Team({
                 onClick={() => setShowAddModal(true)}
                 className="btn btn-warning text-dark font-weight-bold px-4 py-2 text-uppercase shadow-sm"
               >
-                <i className="fas fa-user-plus mr-2"></i> Admin: Add Team Member (Multer Upload)
+                <i className="fas fa-user-plus mr-2"></i> Admin: Add Team Member (Multer & Social Links)
               </button>
             </div>
           )}
@@ -161,47 +173,91 @@ export function Team({
         </div>
       </div>
 
-      {/* Admin Add Team Member Modal (Multer + Formik) */}
+      {/* Admin Add Team Member Modal */}
       {showAddModal && (
-        <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.8)', zIndex: 1050 }}>
-          <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content bg-dark text-light border-warning">
-              <div className="modal-header border-warning">
+        <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.85)', zIndex: 1050 }}>
+          <div className="modal-dialog modal-dialog-centered modal-lg">
+            <div className="modal-content bg-dark text-light border-warning shadow-lg">
+              <div className="modal-header border-warning py-3">
                 <h5 className="modal-title text-warning font-weight-bold">
-                  <i className="fas fa-user-plus mr-2"></i> Add Team Member (Multer Upload)
+                  <i className="fas fa-user-plus mr-2"></i> Add Team Member (Multer Upload & Social Links)
                 </h5>
                 <button type="button" className="close text-light" onClick={() => setShowAddModal(false)}>
                   <span>&times;</span>
                 </button>
               </div>
 
-              <div className="modal-body text-left">
+              <div className="modal-body text-left p-4">
                 <form onSubmit={addFormik.handleSubmit}>
-                  <div className="form-group">
-                    <label className="text-warning font-weight-bold">Full Name</label>
-                    <input
-                      type="text"
-                      name="name"
-                      className="form-control bg-secondary text-light border-0"
-                      placeholder="e.g. Javed Khan"
-                      value={addFormik.values.name}
-                      onChange={addFormik.handleChange}
-                    />
+                  <div className="form-row">
+                    <div className="form-group col-md-6">
+                      <label className="text-warning font-weight-bold">Full Name</label>
+                      <input
+                        type="text"
+                        name="name"
+                        className="form-control bg-secondary text-light border-0"
+                        placeholder="e.g. Javed Khan"
+                        value={addFormik.values.name}
+                        onChange={addFormik.handleChange}
+                      />
+                    </div>
+                    <div className="form-group col-md-6">
+                      <label className="text-warning font-weight-bold">Role / Title</label>
+                      <input
+                        type="text"
+                        name="role"
+                        className="form-control bg-secondary text-light border-0"
+                        placeholder="e.g. Lead Full-Stack Engineer"
+                        value={addFormik.values.role}
+                        onChange={addFormik.handleChange}
+                      />
+                    </div>
                   </div>
 
-                  <div className="form-group">
-                    <label className="text-warning font-weight-bold">Role / Title</label>
-                    <input
-                      type="text"
-                      name="role"
-                      className="form-control bg-secondary text-light border-0"
-                      placeholder="e.g. Lead Full-Stack Engineer"
-                      value={addFormik.values.role}
-                      onChange={addFormik.handleChange}
-                    />
+                  {/* Social Media Link Fields */}
+                  <div className="form-row">
+                    <div className="form-group col-md-4">
+                      <label className="text-warning font-weight-bold">
+                        <i className="fab fa-instagram text-danger mr-1"></i> Instagram Link
+                      </label>
+                      <input
+                        type="text"
+                        name="instagramLink"
+                        className="form-control bg-secondary text-light border-0"
+                        placeholder="https://www.instagram.com/javed_khan_7786/"
+                        value={addFormik.values.instagramLink}
+                        onChange={addFormik.handleChange}
+                      />
+                    </div>
+                    <div className="form-group col-md-4">
+                      <label className="text-warning font-weight-bold">
+                        <i className="fab fa-github text-light mr-1"></i> GitHub Link
+                      </label>
+                      <input
+                        type="text"
+                        name="githubLink"
+                        className="form-control bg-secondary text-light border-0"
+                        placeholder="https://github.com"
+                        value={addFormik.values.githubLink}
+                        onChange={addFormik.handleChange}
+                      />
+                    </div>
+                    <div className="form-group col-md-4">
+                      <label className="text-warning font-weight-bold">
+                        <i className="fab fa-linkedin text-info mr-1"></i> LinkedIn Link
+                      </label>
+                      <input
+                        type="text"
+                        name="linkedinLink"
+                        className="form-control bg-secondary text-light border-0"
+                        placeholder="https://linkedin.com"
+                        value={addFormik.values.linkedinLink}
+                        onChange={addFormik.handleChange}
+                      />
+                    </div>
                   </div>
 
-                  {/* Multer File Input */}
+                  {/* Multer Upload */}
                   <div className="form-group">
                     <label className="text-warning font-weight-bold">Profile Photo File (Multer Upload)</label>
                     <input
@@ -229,8 +285,8 @@ export function Team({
                     />
                   </div>
 
-                  <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase">
-                    <i className="fas fa-plus mr-1"></i> Add Team Member via Multer
+                  <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase py-2">
+                    <i className="fas fa-plus mr-1"></i> Add Team Member via Multer & Formik
                   </button>
                 </form>
               </div>
@@ -241,40 +297,81 @@ export function Team({
 
       {/* Admin Edit Team Member Modal */}
       {editingMember && (
-        <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.8)', zIndex: 1050 }}>
-          <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content bg-dark text-light border-warning">
-              <div className="modal-header border-warning">
+        <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.85)', zIndex: 1050 }}>
+          <div className="modal-dialog modal-dialog-centered modal-lg">
+            <div className="modal-content bg-dark text-light border-warning shadow-lg">
+              <div className="modal-header border-warning py-3">
                 <h5 className="modal-title text-warning font-weight-bold">
-                  <i className="fas fa-edit mr-2"></i> Edit Team Member
+                  <i className="fas fa-edit mr-2"></i> Edit Team Member & Social Media Links
                 </h5>
                 <button type="button" className="close text-light" onClick={() => setEditingMember(null)}>
                   <span>&times;</span>
                 </button>
               </div>
 
-              <div className="modal-body text-left">
+              <div className="modal-body text-left p-4">
                 <form onSubmit={editFormik.handleSubmit}>
-                  <div className="form-group">
-                    <label className="text-warning font-weight-bold">Full Name</label>
-                    <input
-                      type="text"
-                      name="name"
-                      className="form-control bg-secondary text-light border-0"
-                      value={editFormik.values.name}
-                      onChange={editFormik.handleChange}
-                    />
+                  <div className="form-row">
+                    <div className="form-group col-md-6">
+                      <label className="text-warning font-weight-bold">Full Name</label>
+                      <input
+                        type="text"
+                        name="name"
+                        className="form-control bg-secondary text-light border-0"
+                        value={editFormik.values.name}
+                        onChange={editFormik.handleChange}
+                      />
+                    </div>
+                    <div className="form-group col-md-6">
+                      <label className="text-warning font-weight-bold">Role / Title</label>
+                      <input
+                        type="text"
+                        name="role"
+                        className="form-control bg-secondary text-light border-0"
+                        value={editFormik.values.role}
+                        onChange={editFormik.handleChange}
+                      />
+                    </div>
                   </div>
 
-                  <div className="form-group">
-                    <label className="text-warning font-weight-bold">Role / Title</label>
-                    <input
-                      type="text"
-                      name="role"
-                      className="form-control bg-secondary text-light border-0"
-                      value={editFormik.values.role}
-                      onChange={editFormik.handleChange}
-                    />
+                  {/* Social Media Link Fields */}
+                  <div className="form-row">
+                    <div className="form-group col-md-4">
+                      <label className="text-warning font-weight-bold">
+                        <i className="fab fa-instagram text-danger mr-1"></i> Instagram Link
+                      </label>
+                      <input
+                        type="text"
+                        name="instagramLink"
+                        className="form-control bg-secondary text-light border-0"
+                        value={editFormik.values.instagramLink}
+                        onChange={editFormik.handleChange}
+                      />
+                    </div>
+                    <div className="form-group col-md-4">
+                      <label className="text-warning font-weight-bold">
+                        <i className="fab fa-github text-light mr-1"></i> GitHub Link
+                      </label>
+                      <input
+                        type="text"
+                        name="githubLink"
+                        className="form-control bg-secondary text-light border-0"
+                        value={editFormik.values.githubLink}
+                        onChange={editFormik.handleChange}
+                      />
+                    </div>
+                    <div className="form-group col-md-4">
+                      <label className="text-warning font-weight-bold">
+                        <i className="fab fa-linkedin text-info mr-1"></i> LinkedIn Link
+                      </label>
+                      <input
+                        type="text"
+                        name="linkedinLink"
+                        className="form-control bg-secondary text-light border-0"
+                        value={editFormik.values.linkedinLink}
+                        onChange={editFormik.handleChange}
+                      />
+                    </div>
                   </div>
 
                   {/* Multer Upload */}
@@ -299,8 +396,8 @@ export function Team({
                     />
                   </div>
 
-                  <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase">
-                    <i className="fas fa-save mr-1"></i> Save Team Changes
+                  <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase py-2">
+                    <i className="fas fa-save mr-1"></i> Save Member & Social Links
                   </button>
                 </form>
               </div>

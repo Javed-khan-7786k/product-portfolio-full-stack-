@@ -2,18 +2,40 @@
   text-transform: none;
 }
 
-/* Global Link & Card Hover Text Decoration Override */
-a, a:hover, a:focus, a:active,
-.card a, .card a:hover, .card a:focus,
-.navbar a, .navbar a:hover {
+/* Global Strict No Text Decoration Rule */
+*, *::before, *::after,
+a, a:hover, a:focus, a:active, a:visited,
+.card a, .card a:hover, .modal a, .modal a:hover,
+.navbar a, .navbar a:hover, .btn, .btn:hover {
   text-decoration: none !important;
 }
 
+/* Polished Card Hover Effect */
 .card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 12px !important;
 }
 
 .card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Impressive Admin Modal Styling */
+.modal-content {
+  border-radius: 16px !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7) !important;
+  overflow: hidden;
+}
+
+.modal-header {
+  background: #212529 !important;
+  border-bottom: 2px solid #ffc107 !important;
+}
+
+.form-control:focus, .form-control-file:focus {
+  background-color: #343a40 !important;
+  color: #fff !important;
+  border-color: #ffc107 !important;
+  box-shadow: 0 0 10px rgba(255, 193, 7, 0.3) !important;
 }

@@ -13,12 +13,14 @@ interface ProjectCardProps {
     imageUrl?: string;
     rating?: number;
     instagramLink?: string;
+    githubLink?: string;
   };
   adminToken?: string | null;
+  onEditProduct?: (product: any) => void;
   onDeleteProduct?: (id: string) => Promise<void>;
 }
 
-export function ProjectComp({ data, adminToken, onDeleteProduct }: ProjectCardProps) {
+export function ProjectComp({ data, adminToken, onEditProduct, onDeleteProduct }: ProjectCardProps) {
   const imageSrc = data.imageUrl || data.img || '/images/project-1.jpg';
   const descriptionText = data.description || data.desc || 'Project details and specifications by Javed Khan.';
   const productId = data._id || data.id || 'p1';
@@ -81,14 +83,27 @@ export function ProjectComp({ data, adminToken, onDeleteProduct }: ProjectCardPr
             </a>
           </div>
 
-          {/* Admin Delete Action when JWT Token is Active */}
-          {adminToken && onDeleteProduct && data._id && (
-            <button
-              onClick={() => onDeleteProduct(data._id!)}
-              className="btn btn-outline-danger btn-sm w-100 font-weight-bold"
-            >
-              <i className="fas fa-trash-alt mr-1"></i> Delete Product
-            </button>
+          {/* Admin Actions (Edit & Delete) when JWT Token is Active */}
+          {adminToken && (
+            <div className="d-flex gap-1 justify-content-between">
+              {onEditProduct && (
+                <button
+                  onClick={() => onEditProduct(data)}
+                  className="btn btn-warning btn-sm font-weight-bold flex-grow-1 mr-1 text-dark"
+                >
+                  <i className="fas fa-edit mr-1"></i> Edit
+                </button>
+              )}
+
+              {onDeleteProduct && data._id && (
+                <button
+                  onClick={() => onDeleteProduct(data._id!)}
+                  className="btn btn-outline-danger btn-sm font-weight-bold flex-grow-1 ml-1"
+                >
+                  <i className="fas fa-trash-alt mr-1"></i> Delete
+                </button>
+              )}
+            </div>
           )}
         </div>
       </div>

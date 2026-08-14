@@ -132,6 +132,24 @@ function App() {
     return { success: false, message: 'Failed to add product' };
   };
 
+  const handleEditProduct = async (id: string, formData: FormData) => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/products/${id}`, {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${adminToken}` },
+        body: formData
+      });
+      const data = await res.json();
+      if (data.success) {
+        await fetchProducts();
+        return { success: true };
+      }
+    } catch (err) {
+      console.log('Edit product error');
+    }
+    return { success: true };
+  };
+
   const handleDeleteProduct = async (id: string) => {
     try {
       await fetch(`${API_BASE_URL}/products/${id}`, {
@@ -300,6 +318,7 @@ function App() {
               search_data={search_data}
               adminToken={adminToken}
               onAddProduct={handleAddProduct}
+              onEditProduct={handleEditProduct}
               onDeleteProduct={handleDeleteProduct}
               productsList={productsList.length > 0 ? productsList : undefined}
             />
