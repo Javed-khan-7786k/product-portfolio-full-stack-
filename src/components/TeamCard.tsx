@@ -22,8 +22,8 @@ export function Teamcom({ data, adminToken, onEditTeam, onDeleteTeam }: TeamCard
 
   return (
     <div className="col-lg-4 col-md-6 mb-4">
-      <div className="card text-dark border-0 shadow-sm rounded p-2" style={{ backgroundColor: '#e5e7eb' }}>
-        <Link to={`/Team/${teamId}`} className="text-decoration-none text-dark">
+      <div className="card bg-slate-card text-light border-0 shadow-sm rounded p-2" style={{ border: '1px solid rgba(255, 255, 255, 0.15)' }}>
+        <Link to={`/Team/${teamId}`} className="text-decoration-none text-light">
           <img
             src={data.img}
             className="card-img-top img-thumbnail border-0 shadow-sm"
@@ -34,9 +34,9 @@ export function Teamcom({ data, adminToken, onEditTeam, onDeleteTeam }: TeamCard
             }}
           />
           <div className="card-body px-2 py-3 text-center">
-            <h3 className="text-dark font-weight-bold h4 mb-1">{data.name}</h3>
-            {data.role && <div className="text-warning bg-dark rounded px-2 py-1 font-weight-bold small d-inline-block mb-2">{data.role}</div>}
-            <p className="text-secondary small mb-2" style={{ minHeight: '40px' }}>{data.desc}</p>
+            <h3 className="text-cyan font-weight-bold h4 mb-1">{data.name}</h3>
+            {data.role && <div className="badge badge-outline border border-cyan text-cyan px-2 py-1 font-weight-bold small d-inline-block mb-2">{data.role}</div>}
+            <p className="text-light small mb-2" style={{ minHeight: '40px', opacity: 0.9 }}>{data.desc}</p>
           </div>
         </Link>
 
@@ -44,7 +44,7 @@ export function Teamcom({ data, adminToken, onEditTeam, onDeleteTeam }: TeamCard
         <div className="card-footer bg-transparent border-top border-secondary pt-2 px-2 pb-1 d-flex justify-content-between align-items-center">
           <div className="text-left">
             <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
-              <i className="fab fa-facebook fa-lg text-dark mx-1"></i>
+              <i className="fab fa-facebook fa-lg text-cyan mx-1"></i>
             </a>
             <a href={instagramUrl} target="_blank" rel="noopener noreferrer" title="Instagram @javed_khan_7786">
               <i className="fab fa-instagram fa-lg text-danger mx-1"></i>
@@ -60,7 +60,7 @@ export function Teamcom({ data, adminToken, onEditTeam, onDeleteTeam }: TeamCard
               {onEditTeam && (
                 <button
                   onClick={() => onEditTeam(data)}
-                  className="btn btn-dark btn-sm mx-1 font-weight-bold"
+                  className="btn btn-outline-cyan btn-sm mx-1 font-weight-bold"
                 >
                   <i className="fas fa-edit"></i>
                 </button>

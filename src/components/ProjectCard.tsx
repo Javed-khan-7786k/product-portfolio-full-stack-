@@ -29,10 +29,10 @@ export function ProjectComp({ data, adminToken, onEditProduct, onDeleteProduct }
 
   return (
     <div className="col-lg-3 col-md-6 col-sm-10 mx-auto mb-4 d-flex align-items-stretch">
-      {/* Electric Cyan Slate Card Container */}
+      {/* High-Contrast Electric Cyan Slate Card Container */}
       <div
         className="card bg-slate-card text-light border-secondary shadow-sm rounded w-100 d-flex flex-column p-2"
-        style={{ border: '1px solid rgba(255, 255, 255, 0.12)' }}
+        style={{ border: '1px solid rgba(255, 255, 255, 0.15)' }}
       >
         <Link to={`/projectData/${productId}`} className="text-decoration-none text-light" style={{ textDecoration: 'none' }}>
           <img
@@ -47,9 +47,9 @@ export function ProjectComp({ data, adminToken, onEditProduct, onDeleteProduct }
           <div className="card-body px-2 py-3 text-center">
             <h2 className="text-cyan font-weight-bold h5 mb-1" style={{ textDecoration: 'none' }}>{data.name}</h2>
             {data.subtitle && (
-              <div className="text-secondary small mb-2">{data.subtitle}</div>
+              <div className="text-light small mb-2" style={{ opacity: 0.9 }}>{data.subtitle}</div>
             )}
-            <p className="text-muted small mb-2" style={{ minHeight: '38px', lineHeight: '1.4' }}>
+            <p className="text-light small mb-2" style={{ minHeight: '38px', lineHeight: '1.4', opacity: 0.85 }}>
               {descriptionText.length > 70 ? `${descriptionText.substring(0, 70)}...` : descriptionText}
             </p>
             
