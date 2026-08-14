@@ -44,27 +44,50 @@ a, a:hover, a:focus, a:active, a:visited,
   font-weight: 700 !important;
 }
 
-/* Modal Styling */
+/* High-Contrast Dark Slate Modal Styling */
 .modal-content {
   border-radius: 16px !important;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7) !important;
-  border: 1px solid rgba(0, 0, 0, 0.2) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85) !important;
+  border: 2px solid #ffc107 !important;
   background-color: #1f2937 !important;
   color: #ffffff !important;
 }
 
 .modal-header {
   background-color: #111827 !important;
-  border-bottom: 2px solid #38bdf8 !important;
+  border-bottom: 2px solid #ffc107 !important;
 }
 
-.modal p, .modal label, .modal small, .modal span {
-  color: #f9fafb !important;
+.modal-title {
+  color: #ffc107 !important;
+  font-weight: 700 !important;
 }
 
-.form-control:focus, .form-control-file:focus {
+.modal label {
+  color: #ffc107 !important;
+  font-weight: 700 !important;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.modal p, .modal small, .modal span {
+  color: #ffffff !important;
+}
+
+.modal .form-control {
+  background-color: #111827 !important;
+  color: #ffffff !important;
+  border: 1px solid #4b5563 !important;
+}
+
+.modal .form-control:focus {
   background-color: #0f172a !important;
   color: #ffffff !important;
-  border-color: #38bdf8 !important;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.3) !important;
+  border-color: #ffc107 !important;
+  box-shadow: 0 0 10px rgba(255, 193, 7, 0.3) !important;
+}
+
+.modal option {
+  background-color: #111827 !important;
+  color: #ffffff !important;
 }
