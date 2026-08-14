@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
+import ProjectComp from '../components/ProjectCard';
 
 interface ProjectProps {
   Data: string;
@@ -18,7 +19,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onDeleteP
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
 
   // Default fallback data if productsList not passed
-  const initialProjects = productsList || [
+  const initialProjects = productsList && productsList.length > 0 ? productsList : [
     { id: '1', name: 'Project One', img: 'images/project-1.jpg', desc: 'High-fidelity audio monitoring system designed by Javed Khan.' },
     { id: '2', name: 'Project Two', img: 'images/project-2.jpg', desc: 'Next-gen AMOLED smart tracking device with biometric sensors.' },
     { id: '3', name: 'Project Three', img: 'images/project-3.jpg', desc: 'Glassmorphism dark UI design system for Figma & React.' },
@@ -75,9 +76,9 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onDeleteP
     }
   };
 
-  const filtered = search_data(initialProjects, Data);
+  const filtered_data = search_data(initialProjects, Data);
 
-  if (Data.length > 0 && filtered.length === 0) {
+  if (Data.length > 0 && filtered_data.length === 0) {
     return (
       <div className="container pt-5 d-flex align-items-center justify-content-center" style={{ height: "70vh" }}>
         <p>
@@ -123,39 +124,15 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onDeleteP
         </div>
       </div>
 
-      {/* Product Cards Grid matching original layout */}
+      {/* Render mapped ProjectComp cards */}
       <div className="row text-center">
-        {filtered.map((p, idx) => (
-          <div key={p._id || p.id || idx} className="col-lg-3 col-sm-10 mx-auto mb-5">
-            <div className="card bg-dark text-light h-100 border-secondary shadow-sm">
-              <img
-                src={p.imageUrl || p.img || '/images/project-1.jpg'}
-                className="card-img-top img-thumbnail bg-dark border-secondary"
-                alt={p.name}
-                style={{ height: '220px', objectFit: 'cover' }}
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&auto=format&fit=crop&q=80';
-                }}
-              />
-              <div className="card-body d-flex flex-column">
-                <h2 className="text-warning h4 font-weight-bold">{p.name}</h2>
-                <p className="text-muted small flex-grow-1">{p.description || p.desc}</p>
-                {p.price && (
-                  <div className="text-warning font-weight-bold h5 mb-2">${p.price}</div>
-                )}
-                
-                {/* Admin Delete Action when JWT Token is Active */}
-                {adminToken && onDeleteProduct && p._id && (
-                  <button
-                    onClick={() => onDeleteProduct(p._id)}
-                    className="btn btn-outline-danger btn-sm mt-2"
-                  >
-                    <i className="fas fa-trash-alt mr-1"></i> Delete Product
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
+        {filtered_data.map((p, idx) => (
+          <ProjectComp
+            key={p._id || p.id || idx}
+            data={p}
+            adminToken={adminToken}
+            onDeleteProduct={onDeleteProduct}
+          />
         ))}
       </div>
 
@@ -181,14 +158,14 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onDeleteP
                 </button>
               </div>
 
-              <div className="modal-body">
+              <div className="modal-body text-left">
                 {feedbackMsg && (
                   <div className="alert alert-success font-weight-bold">{feedbackMsg}</div>
                 )}
 
                 <form onSubmit={formik.handleSubmit}>
                   <div className="form-group">
-                    <label className="text-warning">Product Name</label>
+                    <label className="text-warning font-weight-bold">Product Name</label>
                     <input
                       type="text"
                       name="name"
@@ -201,7 +178,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onDeleteP
 
                   <div className="form-row">
                     <div className="form-group col-md-6">
-                      <label className="text-warning">Subtitle</label>
+                      <label className="text-warning font-weight-bold">Subtitle</label>
                       <input
                         type="text"
                         name="subtitle"
@@ -212,7 +189,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onDeleteP
                       />
                     </div>
                     <div className="form-group col-md-6">
-                      <label className="text-warning">Price ($)</label>
+                      <label className="text-warning font-weight-bold">Price ($)</label>
                       <input
                         type="number"
                         name="price"
@@ -225,7 +202,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onDeleteP
 
                   {/* Multer Image Input */}
                   <div className="form-group">
-                    <label className="text-warning">Product Image File (Multer Disk Storage)</label>
+                    <label className="text-warning font-weight-bold">Product Image File (Multer Disk Storage)</label>
                     <input
                       type="file"
                       accept="image/*"
@@ -245,7 +222,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onDeleteP
                   </div>
 
                   <div className="form-group">
-                    <label className="text-warning">Description</label>
+                    <label className="text-warning font-weight-bold">Description</label>
                     <textarea
                       name="description"
                       rows={3}
