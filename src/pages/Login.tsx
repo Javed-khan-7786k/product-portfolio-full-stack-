@@ -74,33 +74,38 @@ export function Login({ onLoginSuccess }: LoginProps) {
       <div className="container">
         <div className="row justify-content-center">
           <div className="col-lg-5 col-md-7 col-sm-10">
-            {/* Electric Cyan & Slate Glowing Card Container */}
+            {/* Dark Slate Ambient Glowing Card Container */}
             <div
-              className="card bg-slate-dark text-light border-cyan shadow-lg rounded-lg"
+              className="card shadow-lg rounded-lg"
               style={{
+                backgroundColor: '#1f2937',
+                color: '#ffffff',
                 borderRadius: '16px',
-                borderWidth: '1px',
-                boxShadow: '0 15px 35px rgba(6, 182, 212, 0.2)'
+                border: '2px solid #ffc107',
+                boxShadow: '0 15px 35px rgba(255, 193, 7, 0.25)'
               }}
             >
               {/* Card Header */}
-              <div className="card-header bg-slate-card text-center border-bottom border-cyan py-4 rounded-top">
+              <div
+                className="card-header text-center py-4 rounded-top"
+                style={{ backgroundColor: '#111827', borderBottom: '2px solid #ffc107' }}
+              >
                 <div
-                  className="d-inline-block p-3 rounded-circle bg-dark mb-3 shadow-sm border border-cyan"
-                  style={{ width: '75px', height: '75px' }}
+                  className="d-inline-block p-3 rounded-circle mb-3 shadow-sm"
+                  style={{ width: '75px', height: '75px', backgroundColor: '#374151', border: '2px solid #ffc107' }}
                 >
-                  <i className="fas fa-user-shield text-cyan fa-2x mt-1"></i>
+                  <i className="fas fa-user-shield text-warning fa-2x mt-1" style={{ color: '#ffc107' }}></i>
                 </div>
-                <h2 className="text-cyan font-weight-bold text-uppercase mb-1" style={{ letterSpacing: '1px' }}>
-                  Admin Portal
+                <h2 className="font-weight-bold text-uppercase mb-1" style={{ color: '#ffc107', letterSpacing: '1px' }}>
+                  ADMIN PORTAL
                 </h2>
-                <span className="badge badge-outline border border-cyan text-cyan px-3 py-1 font-weight-bold">
+                <span className="badge px-3 py-1 font-weight-bold" style={{ backgroundColor: '#ffc107', color: '#111827', fontSize: '0.85rem' }}>
                   Role-Based JWT Security
                 </span>
               </div>
 
               {/* Card Body */}
-              <div className="card-body p-4 p-md-5">
+              <div className="card-body p-4 p-md-5" style={{ backgroundColor: '#1f2937' }}>
                 {errorMsg && (
                   <div className="alert alert-danger font-weight-bold text-center border-0 shadow-sm" role="alert">
                     <i className="fas fa-exclamation-triangle mr-2"></i> {errorMsg}
@@ -116,19 +121,24 @@ export function Login({ onLoginSuccess }: LoginProps) {
                 <form onSubmit={formik.handleSubmit}>
                   {/* Username Field */}
                   <div className="form-group mb-4">
-                    <label className="text-cyan font-weight-bold small text-uppercase">
+                    <label className="font-weight-bold small text-uppercase d-block" style={{ color: '#ffc107' }}>
                       <i className="fas fa-user mr-2"></i> Admin Username
                     </label>
                     <div className="input-group">
                       <input
                         type="text"
                         name="username"
-                        className="form-control bg-slate-input py-4 font-weight-bold"
+                        className="form-control py-4 font-weight-bold"
                         placeholder="Enter admin username"
                         value={formik.values.username}
                         onChange={formik.handleChange}
                         onBlur={formik.handleBlur}
-                        style={{ fontSize: '1rem' }}
+                        style={{
+                          backgroundColor: '#111827',
+                          color: '#ffffff',
+                          border: '1px solid #4b5563',
+                          fontSize: '1rem'
+                        }}
                       />
                     </div>
                     {formik.touched.username && formik.errors.username && (
@@ -140,28 +150,34 @@ export function Login({ onLoginSuccess }: LoginProps) {
 
                   {/* Password Field */}
                   <div className="form-group mb-4">
-                    <label className="text-cyan font-weight-bold small text-uppercase">
+                    <label className="font-weight-bold small text-uppercase d-block" style={{ color: '#ffc107' }}>
                       <i className="fas fa-key mr-2"></i> Password
                     </label>
                     <div className="input-group">
                       <input
                         type={showPassword ? 'text' : 'password'}
                         name="password"
-                        className="form-control bg-slate-input py-4 font-weight-bold"
+                        className="form-control py-4 font-weight-bold"
                         placeholder="Enter password"
                         value={formik.values.password}
                         onChange={formik.handleChange}
                         onBlur={formik.handleBlur}
-                        style={{ fontSize: '1rem' }}
+                        style={{
+                          backgroundColor: '#111827',
+                          color: '#ffffff',
+                          border: '1px solid #4b5563',
+                          fontSize: '1rem'
+                        }}
                       />
                       <div className="input-group-append">
                         <button
                           type="button"
-                          className="btn btn-dark border-secondary px-3"
+                          className="btn px-3"
                           onClick={() => setShowPassword(!showPassword)}
                           title={showPassword ? 'Hide Password' : 'Show Password'}
+                          style={{ backgroundColor: '#374151', color: '#ffc107', border: '1px solid #4b5563' }}
                         >
-                          <i className={`fas ${showPassword ? 'fa-eye-slash' : 'fa-eye'} text-cyan`}></i>
+                          <i className={`fas ${showPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
                         </button>
                       </div>
                     </div>
@@ -176,8 +192,14 @@ export function Login({ onLoginSuccess }: LoginProps) {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="btn btn-cyan btn-block font-weight-bold py-3 text-uppercase shadow-sm"
-                    style={{ fontSize: '1rem', letterSpacing: '1px' }}
+                    className="btn btn-block font-weight-bold py-3 text-uppercase shadow-sm"
+                    style={{
+                      backgroundColor: '#ffc107',
+                      color: '#111827',
+                      fontSize: '1rem',
+                      letterSpacing: '1px',
+                      border: 'none'
+                    }}
                   >
                     {loading ? (
                       <>
@@ -192,11 +214,12 @@ export function Login({ onLoginSuccess }: LoginProps) {
                 </form>
 
                 {/* Auto-fill Helper Button */}
-                <div className="text-center mt-4 pt-3 border-top border-secondary">
+                <div className="text-center mt-4 pt-3" style={{ borderTop: '1px solid #4b5563' }}>
                   <button
                     type="button"
                     onClick={handleAutoFill}
-                    className="btn btn-outline-cyan btn-sm font-weight-bold"
+                    className="btn btn-outline-warning btn-sm font-weight-bold"
+                    style={{ color: '#ffc107', borderColor: '#ffc107' }}
                   >
                     <i className="fas fa-magic mr-1"></i> Auto-fill Demo Credentials (admin / admin123)
                   </button>
@@ -204,9 +227,12 @@ export function Login({ onLoginSuccess }: LoginProps) {
               </div>
 
               {/* Card Footer */}
-              <div className="card-footer bg-slate-card text-center border-top border-secondary py-3 rounded-bottom">
-                <small className="text-secondary">
-                  Protected by <strong>Mongoose Schemas, Joi & JWT Middleware</strong>
+              <div
+                className="card-footer text-center py-3 rounded-bottom"
+                style={{ backgroundColor: '#111827', borderTop: '1px solid #374151', color: '#9ca3af' }}
+              >
+                <small style={{ color: '#9ca3af' }}>
+                  Protected by <strong style={{ color: '#ffc107' }}>Mongoose Schemas, Joi & JWT Middleware</strong>
                 </small>
               </div>
             </div>
