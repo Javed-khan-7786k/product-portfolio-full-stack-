@@ -6,6 +6,7 @@ interface ProjectCardProps {
     _id?: string;
     id?: string;
     name: string;
+    subtitle?: string;
     desc?: string;
     description?: string;
     img?: string;
@@ -19,34 +20,39 @@ interface ProjectCardProps {
 
 export function ProjectComp({ data, adminToken, onDeleteProduct }: ProjectCardProps) {
   const imageSrc = data.imageUrl || data.img || '/images/project-1.jpg';
-  const descriptionText = data.description || data.desc || 'Project details and specifications.';
+  const descriptionText = data.description || data.desc || 'Project details and specifications by Javed Khan.';
   const productId = data._id || data.id || 'p1';
   const livePreviewUrl = data.instagramLink || 'https://www.instagram.com/javed_khan_7786/';
 
   return (
-    <div className="col-lg-3 col-sm-10 mx-auto mb-5">
-      <div className="card bg-dark text-light h-100 border-secondary shadow-sm p-2">
-        <Link to={`/projectData/${productId}`} style={{ textDecoration: "none" }}>
+    <div className="col-lg-3 col-md-6 col-sm-10 mx-auto mb-4 d-flex align-items-stretch">
+      <div className="card bg-dark text-light border-secondary shadow-sm rounded w-100 d-flex flex-column p-2">
+        <Link to={`/projectData/${productId}`} className="text-decoration-none">
           <img
             src={imageSrc}
-            className="img-thumbnail bg-dark border-secondary"
+            className="card-img-top img-thumbnail bg-dark border-secondary"
             alt={data.name}
-            style={{ width: '100%', height: '190px', objectFit: 'cover' }}
+            style={{ width: '100%', height: '200px', objectFit: 'cover' }}
             onError={(e) => {
               (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&auto=format&fit=crop&q=80';
             }}
           />
-          <h2 className="text-warning mt-2 font-weight-bold h5 mb-1">{data.name}</h2>
-          <p className="text-muted small mb-2" style={{ minHeight: '38px' }}>
-            {descriptionText.length > 70 ? `${descriptionText.substring(0, 70)}...` : descriptionText}
-          </p>
-          {data.price && (
-            <div className="text-warning font-weight-bold h6 mb-2">${data.price}</div>
-          )}
+          <div className="card-body px-2 py-3 text-center">
+            <h2 className="text-warning font-weight-bold h5 mb-1">{data.name}</h2>
+            {data.subtitle && (
+              <div className="text-secondary small mb-2">{data.subtitle}</div>
+            )}
+            <p className="text-muted small mb-2" style={{ minHeight: '38px', lineHeight: '1.4' }}>
+              {descriptionText.length > 70 ? `${descriptionText.substring(0, 70)}...` : descriptionText}
+            </p>
+            {data.price && (
+              <div className="text-warning font-weight-bold h5 mb-0">${data.price}</div>
+            )}
+          </div>
         </Link>
 
-        {/* Live Preview & Direct Details Links */}
-        <div className="mt-auto pt-2 border-top border-secondary d-flex flex-column gap-2">
+        {/* Buttons Bar */}
+        <div className="card-footer bg-transparent border-top border-secondary pt-2 px-2 pb-1 mt-auto">
           <div className="d-flex justify-content-between align-items-center mb-2">
             <Link
               to={`/projectData/${productId}`}
@@ -62,7 +68,7 @@ export function ProjectComp({ data, adminToken, onDeleteProduct }: ProjectCardPr
               className="btn btn-outline-danger btn-sm font-weight-bold flex-grow-1 ml-1"
               title="Live Preview on Instagram @javed_khan_7786"
             >
-              <i className="fab fa-instagram mr-1"></i> Live Preview
+              <i className="fab fa-instagram mr-1"></i> Live
             </a>
           </div>
 
@@ -70,7 +76,7 @@ export function ProjectComp({ data, adminToken, onDeleteProduct }: ProjectCardPr
           {adminToken && onDeleteProduct && data._id && (
             <button
               onClick={() => onDeleteProduct(data._id!)}
-              className="btn btn-outline-danger btn-sm w-100"
+              className="btn btn-outline-danger btn-sm w-100 font-weight-bold"
             >
               <i className="fas fa-trash-alt mr-1"></i> Delete Product
             </button>

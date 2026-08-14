@@ -1,28 +1,116 @@
 {
-    "Project": [
-        {
-            "id": 1,
-            "name": "Project one",
-            "img": "../images/project-1.jpg",
-            "desc": "Lorem ipsum dolor sit amet consectetur adipisicing elit."
-        },
-        {
-            "id": 2,
-            "name": "Project two",
-            "img": "../images/project-2.jpg",
-            "desc": "Lorem ipsum dolor sit amet consectetur adipisicing elit."
-        },
-        {
-            "id": 3,
-            "name": "Project three",
-            "img": "../images/project-3.jpg",
-            "desc": "Lorem ipsum dolor sit amet consectetur adipisicing elit."
-        },
-        {
-            "id": 4,
-            "name": "Project Four",
-            "img": "../images/project-4.jpg",
-            "desc": "Lorem ipsum dolor sit amet consectetur adipisicing elit."
-        }
-    ]
+  "Project": [
+    {
+      "id": "p1",
+      "_id": "p1",
+      "name": "Aura Studio Pro Headphones",
+      "subtitle": "High-Fidelity Wireless Studio Monitors",
+      "category": "Tech",
+      "price": 299,
+      "img": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80",
+      "desc": "Designed by Javed Khan (@javed_khan_7786). Active Noise Cancelling headphones crafted with brushed aluminum, titanium drivers, and 40-hour battery life.",
+      "features": ["Titanium 40mm Drivers", "Spatial Audio Support", "40hr Battery Life", "Memory Foam Cushions"],
+      "stock": 15,
+      "rating": 4.9,
+      "instagramLink": "https://www.instagram.com/javed_khan_7786/"
+    },
+    {
+      "id": "p2",
+      "_id": "p2",
+      "name": "CyberWatch Ultra Edition",
+      "subtitle": "Next-Gen AMOLED Smart Fitness Tracker",
+      "category": "Smart Devices",
+      "price": 449,
+      "img": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=80",
+      "desc": "Ultra-durable sapphire glass smart watch featuring bio-metric tracking, built-in GPS, cellular connectivity, and custom watch faces by Javed Khan.",
+      "features": ["1.9 inch Sapphire Display", "Dual-frequency GPS", "ECG & SpO2 Sensors", "100m Water Resistance"],
+      "stock": 8,
+      "rating": 4.8,
+      "instagramLink": "https://www.instagram.com/javed_khan_7786/"
+    },
+    {
+      "id": "p3",
+      "_id": "p3",
+      "name": "Nova Pro Glassmorphism UI Kit",
+      "subtitle": "Figma & React Design System for Web Apps",
+      "category": "UI/UX Design",
+      "price": 79,
+      "img": "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=800&auto=format&fit=crop&q=80",
+      "desc": "Comprehensive UI design system crafted for modern web applications. Includes 250+ customizable dark mode components, animations, and icons.",
+      "features": ["250+ UI Components", "Full Light & Dark Theme", "React & Tailwind Code", "Lifetime Updates"],
+      "stock": 99,
+      "rating": 5.0,
+      "instagramLink": "https://www.instagram.com/javed_khan_7786/"
+    },
+    {
+      "id": "p4",
+      "_id": "p4",
+      "name": "ErgoBlade Mechanical Keyboard",
+      "subtitle": "Custom RGB Gasket-Mounted Wireless Keyboard",
+      "category": "Accessories",
+      "price": 189,
+      "img": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&auto=format&fit=crop&q=80",
+      "desc": "Hot-swappable mechanical keyboard engineered with CNC anodized aluminum case, lubricated linear switches, and customizable RGB lighting backplate.",
+      "features": ["Gasket Mount System", "Hot-Swappable Switches", "Tri-Mode Connection", "PBT Keycaps"],
+      "stock": 12,
+      "rating": 4.7,
+      "instagramLink": "https://www.instagram.com/javed_khan_7786/"
+    },
+    {
+      "id": "1",
+      "_id": "1",
+      "name": "Project One",
+      "subtitle": "Creative UI & Responsive Design",
+      "category": "Tech",
+      "price": 149,
+      "img": "images/project-1.jpg",
+      "desc": "High-fidelity audio monitoring system designed by Javed Khan.",
+      "features": ["Responsive Grid", "Bootstrap 4 Styling", "Custom Assets"],
+      "stock": 20,
+      "rating": 4.6,
+      "instagramLink": "https://www.instagram.com/javed_khan_7786/"
+    },
+    {
+      "id": "2",
+      "_id": "2",
+      "name": "Project Two",
+      "subtitle": "Next-Gen Tracking Device",
+      "category": "Smart Devices",
+      "price": 299,
+      "img": "images/project-2.jpg",
+      "desc": "Next-gen AMOLED smart tracking device with biometric sensors.",
+      "features": ["AMOLED Screen", "Fitness Tracking", "Wireless Sync"],
+      "stock": 15,
+      "rating": 4.7,
+      "instagramLink": "https://www.instagram.com/javed_khan_7786/"
+    },
+    {
+      "id": "3",
+      "_id": "3",
+      "name": "Project Three",
+      "subtitle": "Glassmorphism Dark Theme UI",
+      "category": "UI/UX Design",
+      "price": 99,
+      "img": "images/project-3.jpg",
+      "desc": "Glassmorphism dark UI design system for Figma & React.",
+      "features": ["Dark Mode Theme", "Vector Assets", "Figma Components"],
+      "stock": 50,
+      "rating": 4.9,
+      "instagramLink": "https://www.instagram.com/javed_khan_7786/"
+    },
+    {
+      "id": "4",
+      "_id": "4",
+      "name": "Project Four",
+      "subtitle": "Mechanical Custom Keyboard",
+      "category": "Accessories",
+      "price": 179,
+      "img": "images/project-4.jpg",
+      "desc": "Mechanical gasket-mounted mechanical keyboard with RGB backplate.",
+      "features": ["RGB Backlight", "Linear Switches", "Aluminum Chassis"],
+      "stock": 10,
+      "rating": 4.8,
+      "instagramLink": "https://www.instagram.com/javed_khan_7786/"
+    }
+  ]
 }
