@@ -39,7 +39,7 @@ export function Navbar({ Search, adminToken, onLogout }: NavbarProps) {
               <Link className="nav-link text-light text-uppercase font-weight-bold px-3" to="/contact">Contact</Link>
             </li>
 
-            {/* Admin Login Link or Admin Session Logout */}
+            {/* Admin Session Control */}
             {adminToken ? (
               <li className="nav-item ml-2 d-flex align-items-center">
                 <Link to="/admin/inquiries" className="badge badge-warning text-dark px-2 py-1 mr-2 font-weight-bold" title="View Inquiries Console">
@@ -66,7 +66,7 @@ export function Navbar({ Search, adminToken, onLogout }: NavbarProps) {
             <div className="input-group">
               <input
                 type="text"
-                placeholder="Search"
+                placeholder="Search..."
                 className="form-control"
                 onChange={(e) => Search && Search(e)}
               />

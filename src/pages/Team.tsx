@@ -31,7 +31,7 @@ export function Team({
   const teamToDisplay = teamList && teamList.length > 0 ? teamList : initialTeamData;
   const filtered_data = search_data(teamToDisplay, Data);
 
-  // Formik for Add Team Member (with Multer file upload & Validation)
+  // Formik for Add Team Member
   const addFormik = useFormik({
     initialValues: {
       name: '',
@@ -145,14 +145,14 @@ export function Team({
             )
           </p>
 
-          {/* Admin Add Team Action Button */}
+          {/* Clean Admin Add Team Action Button */}
           {adminToken && (
             <div className="mb-4">
               <button
                 onClick={() => setShowAddModal(true)}
                 className="btn btn-warning text-dark font-weight-bold px-4 py-2 text-uppercase shadow-sm"
               >
-                <i className="fas fa-user-plus mr-2"></i> Admin: Add Team Member (Multer & Social Links)
+                <i className="fas fa-user-plus mr-2"></i> Add Team Member
               </button>
             </div>
           )}
@@ -173,14 +173,14 @@ export function Team({
         </div>
       </div>
 
-      {/* Admin Add Team Member Modal with Prominent Close Button */}
+      {/* Add Team Member Modal */}
       {showAddModal && (
         <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.65)', zIndex: 1050 }}>
           <div className="modal-dialog modal-dialog-centered modal-lg">
             <div className="modal-content bg-white text-dark shadow-lg">
               <div className="modal-header border-0 py-3 d-flex justify-content-between align-items-center">
                 <h5 className="modal-title font-weight-bold mb-0">
-                  <i className="fas fa-user-plus mr-2"></i> Add Team Member (Multer, Formik, Joi & Mongoose)
+                  <i className="fas fa-user-plus mr-2"></i> Add Team Member
                 </h5>
                 <button type="button" className="close" aria-label="Close" onClick={() => setShowAddModal(false)} title="Close Modal">
                   <span aria-hidden="true">&times;</span>
@@ -265,9 +265,9 @@ export function Team({
                     </div>
                   </div>
 
-                  {/* Multer Upload */}
+                  {/* Photo Upload */}
                   <div className="form-group">
-                    <label className="font-weight-bold">Profile Photo File (Multer Upload)</label>
+                    <label className="font-weight-bold">Profile Photo File</label>
                     <input
                       type="file"
                       accept="image/*"
@@ -298,7 +298,7 @@ export function Team({
                   </div>
 
                   <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase py-2.5 mt-3">
-                    <i className="fas fa-plus mr-1"></i> Add Team Member (Validated)
+                    <i className="fas fa-plus mr-1"></i> Save Team Member
                   </button>
                 </form>
               </div>
@@ -307,14 +307,14 @@ export function Team({
         </div>
       )}
 
-      {/* Admin Edit Team Member Modal with Prominent Close Button */}
+      {/* Edit Team Member Modal */}
       {editingMember && (
         <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.65)', zIndex: 1050 }}>
           <div className="modal-dialog modal-dialog-centered modal-lg">
             <div className="modal-content bg-white text-dark shadow-lg">
               <div className="modal-header border-0 py-3 d-flex justify-content-between align-items-center">
                 <h5 className="modal-title font-weight-bold mb-0">
-                  <i className="fas fa-edit mr-2"></i> Edit Team Member & Social Media Links
+                  <i className="fas fa-edit mr-2"></i> Edit Team Member & Social Links
                 </h5>
                 <button type="button" className="close" aria-label="Close" onClick={() => setEditingMember(null)} title="Close Modal">
                   <span aria-hidden="true">&times;</span>
@@ -394,9 +394,9 @@ export function Team({
                     </div>
                   </div>
 
-                  {/* Multer Upload */}
+                  {/* Upload */}
                   <div className="form-group">
-                    <label className="font-weight-bold">Change Profile Photo File (Multer Upload)</label>
+                    <label className="font-weight-bold">Change Profile Photo File</label>
                     <input
                       type="file"
                       accept="image/*"
@@ -421,7 +421,7 @@ export function Team({
                   </div>
 
                   <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase py-2.5 mt-3">
-                    <i className="fas fa-save mr-1"></i> Save Member & Social Links
+                    <i className="fas fa-save mr-1"></i> Save Changes
                   </button>
                 </form>
               </div>

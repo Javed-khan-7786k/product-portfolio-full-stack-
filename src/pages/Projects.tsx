@@ -54,7 +54,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
 
       const res = await onAddProduct(formData);
       if (res.success) {
-        setFeedbackMsg('✨ Product created & validated via Formik, Joi & Mongoose!');
+        setFeedbackMsg('✨ Product added successfully!');
         resetForm();
         setSelectedFile(null);
         setFilePreview(null);
@@ -128,9 +128,9 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
     <div className="container-fluid mt-5 pt-4">
       <div className="row">
         <div className="col-lg-12 text-center mb-3">
-          <h1 className="display-3 text-capitalize text-warning">project</h1>
+          <h1 className="display-3 text-capitalize text-warning">Projects</h1>
           <p className="lead text-secondary">
-            Products & UI Portfolio by Javed Khan (
+            Products & Design Portfolio by Javed Khan (
             <a
               href="https://www.instagram.com/javed_khan_7786/"
               target="_blank"
@@ -142,21 +142,21 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
             )
           </p>
 
-          {/* Admin Add Product Action Button */}
+          {/* Clean Admin Add Product Action Button */}
           {adminToken && (
             <div className="mb-4">
               <button
                 onClick={() => setShowAddModal(true)}
                 className="btn btn-warning font-weight-bold text-dark px-4 py-2 text-uppercase shadow-sm"
               >
-                <i className="fas fa-plus-circle mr-2"></i> Admin: Add New Product (Multer & Formik)
+                <i className="fas fa-plus-circle mr-2"></i> Add New Product
               </button>
             </div>
           )}
         </div>
       </div>
 
-      {/* Render mapped ProjectComp cards */}
+      {/* Mapped Product Cards */}
       <div className="row text-center">
         {filtered_data.map((p, idx) => (
           <ProjectComp
@@ -169,14 +169,14 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
         ))}
       </div>
 
-      {/* Admin Add Product Modal with Prominent Close Button */}
+      {/* Add Product Modal */}
       {showAddModal && (
         <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.65)', zIndex: 1050 }}>
           <div className="modal-dialog modal-dialog-centered modal-lg">
             <div className="modal-content bg-white text-dark shadow-lg">
               <div className="modal-header border-0 py-3 d-flex justify-content-between align-items-center">
                 <h5 className="modal-title font-weight-bold mb-0">
-                  <i className="fas fa-file-upload mr-2"></i> Add Product (Multer, Formik, Joi & Mongoose)
+                  <i className="fas fa-plus-circle mr-2"></i> Add New Product
                 </h5>
                 <button
                   type="button"
@@ -245,7 +245,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                   <div className="form-row">
                     <div className="form-group col-md-6">
                       <label className="font-weight-bold">
-                        <i className="fab fa-instagram text-danger mr-1"></i> Instagram Social Link
+                        <i className="fab fa-instagram text-danger mr-1"></i> Instagram Link
                       </label>
                       <input
                         type="text"
@@ -258,7 +258,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                     </div>
                     <div className="form-group col-md-6">
                       <label className="font-weight-bold">
-                        <i className="fab fa-github text-dark mr-1"></i> GitHub Project Link
+                        <i className="fab fa-github text-dark mr-1"></i> GitHub Link
                       </label>
                       <input
                         type="text"
@@ -271,9 +271,9 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                     </div>
                   </div>
 
-                  {/* Multer Image File Upload */}
+                  {/* Image File Upload */}
                   <div className="form-group">
-                    <label className="font-weight-bold">Product Image File (Multer Engine)</label>
+                    <label className="font-weight-bold">Product Photo File</label>
                     <input
                       type="file"
                       accept="image/*"
@@ -304,7 +304,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                   </div>
 
                   <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase py-2.5 mt-4">
-                    <i className="fas fa-cloud-upload-alt mr-1"></i> Save Product (Validated via Formik, Joi & Mongoose)
+                    <i className="fas fa-save mr-1"></i> Save Product
                   </button>
                 </form>
               </div>
@@ -313,7 +313,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
         </div>
       )}
 
-      {/* Admin Edit Product Modal with Prominent Close Button */}
+      {/* Edit Product Modal */}
       {editingProduct && (
         <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.65)', zIndex: 1050 }}>
           <div className="modal-dialog modal-dialog-centered modal-lg">
@@ -385,7 +385,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                   <div className="form-row">
                     <div className="form-group col-md-6">
                       <label className="font-weight-bold">
-                        <i className="fab fa-instagram text-danger mr-1"></i> Instagram Social Link
+                        <i className="fab fa-instagram text-danger mr-1"></i> Instagram Link
                       </label>
                       <input
                         type="text"
@@ -409,9 +409,9 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                     </div>
                   </div>
 
-                  {/* Multer Upload */}
+                  {/* Upload File */}
                   <div className="form-group">
-                    <label className="font-weight-bold">Change Image File (Multer Engine)</label>
+                    <label className="font-weight-bold">Change Image File</label>
                     <input
                       type="file"
                       accept="image/*"
@@ -436,7 +436,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                   </div>
 
                   <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase py-2.5 mt-4">
-                    <i className="fas fa-save mr-1"></i> Save Product & Social Link Changes
+                    <i className="fas fa-save mr-1"></i> Save Changes
                   </button>
                 </form>
               </div>

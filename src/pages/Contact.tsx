@@ -3,144 +3,163 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 
 interface ContactProps {
-  onSendInquiry?: (values: { name: string; email: string; subject: string; message: string }) => Promise<{ success: boolean; message?: string }>;
+  onAddInquiry?: (data: { name: string; email: string; phone?: string; subject?: string; message: string }) => Promise<{ success: boolean; message?: string }>;
+  onSendInquiry?: (data: any) => Promise<{ success: boolean; message?: string }>;
 }
 
-export function Contact({ onSendInquiry }: ContactProps) {
+export function Contact({ onAddInquiry, onSendInquiry }: ContactProps) {
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
+  // Formik for Contact Inquiry
   const formik = useFormik({
     initialValues: {
       name: '',
       email: '',
-      subject: 'Portfolio Inquiry',
+      phone: '',
+      subject: '',
       message: ''
     },
     validationSchema: Yup.object({
-      name: Yup.string()
-        .min(3, 'Please enter name more than 3 characters!')
-        .matches(/^[A-Za-z\s]+$/, 'Please enter name in alphabets!')
-        .required('Please enter name!'),
-      email: Yup.string()
-        .email('Invalid email!')
-        .required('Invalid email!'),
-      message: Yup.string()
-        .min(10, 'Please enter message more than 10 characters!')
-        .required('Please enter message!')
+      name: Yup.string().min(2, 'Name must be at least 2 characters').required('Full Name is required'),
+      email: Yup.string().email('Invalid email address').required('Email address is required'),
+      message: Yup.string().min(10, 'Message must be at least 10 characters').required('Message content is required')
     }),
     onSubmit: async (values, { resetForm }) => {
-      if (onSendInquiry) {
-        const res = await onSendInquiry(values);
+      const handler = onSendInquiry || onAddInquiry;
+      if (handler) {
+        const res = await handler(values);
         if (res.success) {
-          setSuccessMsg(`Thank you ${values.name}! Your message was validated via Formik & Joi and submitted successfully.`);
+          setSuccessMsg('✨ Thank you! Your message has been sent successfully.');
           resetForm();
-          setTimeout(() => setSuccessMsg(null), 5000);
-          return;
+          setTimeout(() => setSuccessMsg(null), 4000);
         }
+      } else {
+        setSuccessMsg('✨ Thank you! Message submitted successfully.');
+        resetForm();
+        setTimeout(() => setSuccessMsg(null), 4000);
       }
-
-      // Default local alert matching original behavior
-      alert(`Name :${values.name}\nGmail :${values.email}\nMessage :${values.message}`);
-      setSuccessMsg('Submitted successfully via Formik!');
-      resetForm();
-      setTimeout(() => setSuccessMsg(null), 5000);
     }
   });
 
   return (
-    <section className="mt-5 bg-light p-5">
-      <div className="container-fluid">
-        <div className="row">
-          <div className="col-lg-12 text-center mb-3">
-            <h1 className="display-3 text-capitalize text-warning">contact us</h1>
-            <p className="lead text-secondary">
-              Connect with Javed Khan (
-              <a
-                href="https://www.instagram.com/javed_khan_7786/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-warning font-weight-bold"
-              >
-                @javed_khan_7786
-              </a>
-              ) for custom product orders and project inquiries.
-            </p>
-          </div>
+    <div className="container-fluid mt-5 pt-4 mb-5" style={{ minHeight: '80vh' }}>
+      <div className="row">
+        <div className="col-lg-12 text-center mb-3">
+          <h1 className="display-3 text-capitalize text-warning">Contact Us</h1>
+          <p className="lead text-secondary">
+            Get in touch with Javed Khan (
+            <a
+              href="https://www.instagram.com/javed_khan_7786/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-warning font-weight-bold"
+            >
+              @javed_khan_7786
+            </a>
+            )
+          </p>
         </div>
       </div>
 
-      <div className="row justify-content-center">
-        <div className="col-lg-6 col-md-8 col-sm-10">
-          <div className="text-center text-secondary mb-3">
-            <h2>Got question ?</h2>
-            <p>Stay connected with Formik & Joi Validation</p>
+      <div className="container">
+        <div className="row justify-content-center">
+          <div className="col-lg-8 col-md-10">
+            <div className="card bg-white text-dark border shadow-lg rounded p-4">
+              {successMsg && (
+                <div className="alert alert-success font-weight-bold mb-4">
+                  {successMsg}
+                </div>
+              )}
+
+              <form onSubmit={formik.handleSubmit}>
+                <div className="form-row">
+                  <div className="form-group col-md-6">
+                    <label className="font-weight-bold">Full Name *</label>
+                    <input
+                      type="text"
+                      name="name"
+                      className="form-control"
+                      placeholder="e.g. Alex Smith"
+                      value={formik.values.name}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                    />
+                    {formik.touched.name && formik.errors.name && (
+                      <small className="text-danger font-weight-bold d-block mt-1">{String(formik.errors.name)}</small>
+                    )}
+                  </div>
+
+                  <div className="form-group col-md-6">
+                    <label className="font-weight-bold">Email Address *</label>
+                    <input
+                      type="email"
+                      name="email"
+                      className="form-control"
+                      placeholder="alex@example.com"
+                      value={formik.values.email}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                    />
+                    {formik.touched.email && formik.errors.email && (
+                      <small className="text-danger font-weight-bold d-block mt-1">{String(formik.errors.email)}</small>
+                    )}
+                  </div>
+                </div>
+
+                <div className="form-row">
+                  <div className="form-group col-md-6">
+                    <label className="font-weight-bold">Phone Number (Optional)</label>
+                    <input
+                      type="text"
+                      name="phone"
+                      className="form-control"
+                      placeholder="+1 (555) 000-0000"
+                      value={formik.values.phone}
+                      onChange={formik.handleChange}
+                    />
+                  </div>
+
+                  <div className="form-group col-md-6">
+                    <label className="font-weight-bold">Subject (Optional)</label>
+                    <input
+                      type="text"
+                      name="subject"
+                      className="form-control"
+                      placeholder="Project Inquiry"
+                      value={formik.values.subject}
+                      onChange={formik.handleChange}
+                    />
+                  </div>
+                </div>
+
+                <div className="form-group">
+                  <label className="font-weight-bold">Message *</label>
+                  <textarea
+                    name="message"
+                    rows={4}
+                    className="form-control"
+                    placeholder="Write your message or inquiry here..."
+                    value={formik.values.message}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                  />
+                  {formik.touched.message && formik.errors.message && (
+                    <small className="text-danger font-weight-bold d-block mt-1">{String(formik.errors.message)}</small>
+                  )}
+                </div>
+
+                <button
+                  type="submit"
+                  className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase py-3 shadow-sm mt-3"
+                >
+                  <i className="fas fa-paper-plane mr-2"></i> Send Message
+                </button>
+              </form>
+            </div>
           </div>
-
-          {successMsg && (
-            <div className="alert alert-success font-weight-bold text-center mb-4" role="alert">
-              <i className="fas fa-check-circle mr-2"></i> {successMsg}
-            </div>
-          )}
-
-          <form className="text-muted" onSubmit={formik.handleSubmit}>
-            <div className="form-group">
-              <label htmlFor="name"> Name</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                className="form-control"
-                placeholder="Your Name"
-                value={formik.values.name}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-              />
-              {formik.touched.name && formik.errors.name && (
-                <small className="text-danger font-weight-bold">{formik.errors.name}</small>
-              )}
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="email"> Email</label>
-              <input
-                type="text"
-                className="form-control"
-                id="email"
-                name="email"
-                placeholder="name@example.com"
-                value={formik.values.email}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-              />
-              {formik.touched.email && formik.errors.email && (
-                <small className="text-danger font-weight-bold">{formik.errors.email}</small>
-              )}
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="message"> Message</label>
-              <textarea
-                className="form-control"
-                rows={4}
-                id="msg"
-                name="message"
-                placeholder="Write your message..."
-                value={formik.values.message}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-              ></textarea>
-              {formik.touched.message && formik.errors.message && (
-                <small className="text-danger font-weight-bold">{formik.errors.message}</small>
-              )}
-            </div>
-
-            <button className="btn btn-outline-warning btn-block font-weight-bold" type="submit" id="submit">
-              Submit Inquiry (Formik & Joi)
-            </button>
-          </form>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 

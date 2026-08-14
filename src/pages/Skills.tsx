@@ -29,7 +29,7 @@ export function Skills({
   const skillsToDisplay = skillsList && skillsList.length > 0 ? skillsList : initialSkillData;
   const filtered_data = search_data(skillsToDisplay, Data);
 
-  // Formik for Add Skill with validation
+  // Formik for Add Skill
   const addFormik = useFormik({
     initialValues: {
       name: '',
@@ -104,14 +104,14 @@ export function Skills({
               )
             </p>
 
-            {/* Admin Add Skill Action Button */}
+            {/* Clean Admin Add Skill Action Button */}
             {adminToken && (
               <div className="mb-4">
                 <button
                   onClick={() => setShowAddModal(true)}
                   className="btn btn-warning text-dark font-weight-bold px-4 py-2 text-uppercase shadow-sm"
                 >
-                  <i className="fas fa-plus-circle mr-2"></i> Admin: Add New Skill (Formik & Joi)
+                  <i className="fas fa-plus-circle mr-2"></i> Add New Skill
                 </button>
               </div>
             )}
@@ -131,14 +131,14 @@ export function Skills({
         </div>
       </div>
 
-      {/* Admin Add Skill Modal with Prominent Close Button */}
+      {/* Add Skill Modal */}
       {showAddModal && (
         <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.65)', zIndex: 1050 }}>
           <div className="modal-dialog modal-dialog-centered">
             <div className="modal-content bg-white text-dark shadow-lg">
               <div className="modal-header border-0 py-3 d-flex justify-content-between align-items-center">
                 <h5 className="modal-title font-weight-bold mb-0">
-                  <i className="fas fa-plus-circle mr-2"></i> Add Skill (Formik, Joi & Mongoose)
+                  <i className="fas fa-plus-circle mr-2"></i> Add New Skill
                 </h5>
                 <button type="button" className="close" aria-label="Close" onClick={() => setShowAddModal(false)} title="Close Modal">
                   <span aria-hidden="true">&times;</span>
@@ -174,8 +174,8 @@ export function Skills({
                       <option value="fa-desktop">fa-desktop (Screen/Desktop)</option>
                       <option value="fa-edit">fa-edit (Design/UI)</option>
                       <option value="fa-cogs">fa-cogs (Engine/Backend)</option>
-                      <option value="fa-database">fa-database (Mongoose DB)</option>
-                      <option value="fa-shield-alt">fa-shield-alt (JWT Security)</option>
+                      <option value="fa-database">fa-database (Database)</option>
+                      <option value="fa-shield-alt">fa-shield-alt (Security)</option>
                       <option value="fa-code">fa-code (Code/Developer)</option>
                     </select>
                   </div>
@@ -197,7 +197,7 @@ export function Skills({
                   </div>
 
                   <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase py-2 mt-3">
-                    <i className="fas fa-plus mr-1"></i> Add Skill (Validated)
+                    <i className="fas fa-plus mr-1"></i> Save Skill
                   </button>
                 </form>
               </div>
@@ -206,7 +206,7 @@ export function Skills({
         </div>
       )}
 
-      {/* Admin Edit Skill Modal with Prominent Close Button */}
+      {/* Edit Skill Modal */}
       {editingSkill && (
         <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.65)', zIndex: 1050 }}>
           <div className="modal-dialog modal-dialog-centered">
