@@ -31,7 +31,7 @@ export function Team({
   const teamToDisplay = teamList && teamList.length > 0 ? teamList : initialTeamData;
   const filtered_data = search_data(teamToDisplay, Data);
 
-  // Formik for Add Team Member (with Multer file upload & Social Media Links)
+  // Formik for Add Team Member (with Multer file upload & Validation)
   const addFormik = useFormik({
     initialValues: {
       name: '',
@@ -42,9 +42,9 @@ export function Team({
       linkedinLink: 'https://linkedin.com'
     },
     validationSchema: Yup.object({
-      name: Yup.string().required('Name is required'),
+      name: Yup.string().min(2, 'Name must be at least 2 characters').required('Name is required'),
       role: Yup.string().required('Role is required'),
-      desc: Yup.string().min(5, 'Bio description is required').required('Bio description is required')
+      desc: Yup.string().min(5, 'Bio description must be at least 5 characters').required('Bio description is required')
     }),
     onSubmit: async (values, { resetForm }) => {
       if (onAddTeam) {
@@ -68,7 +68,7 @@ export function Team({
     }
   });
 
-  // Formik for Edit Team Member (with Multer & Social Media Links)
+  // Formik for Edit Team Member
   const editFormik = useFormik({
     enableReinitialize: true,
     initialValues: {
@@ -80,9 +80,9 @@ export function Team({
       linkedinLink: editingMember?.linkedinLink || 'https://linkedin.com'
     },
     validationSchema: Yup.object({
-      name: Yup.string().required('Name is required'),
+      name: Yup.string().min(2, 'Name must be at least 2 characters').required('Name is required'),
       role: Yup.string().required('Role is required'),
-      desc: Yup.string().min(5, 'Bio description is required').required('Bio description is required')
+      desc: Yup.string().min(5, 'Bio description must be at least 5 characters').required('Bio description is required')
     }),
     onSubmit: async (values) => {
       if (onEditTeam && editingMember) {
@@ -173,17 +173,17 @@ export function Team({
         </div>
       </div>
 
-      {/* Admin Add Team Member Modal */}
+      {/* Admin Add Team Member Modal with Prominent Close Button */}
       {showAddModal && (
-        <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.85)', zIndex: 1050 }}>
+        <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.65)', zIndex: 1050 }}>
           <div className="modal-dialog modal-dialog-centered modal-lg">
-            <div className="modal-content bg-dark text-light border-warning shadow-lg">
-              <div className="modal-header border-warning py-3">
-                <h5 className="modal-title text-warning font-weight-bold">
-                  <i className="fas fa-user-plus mr-2"></i> Add Team Member (Multer Upload & Social Links)
+            <div className="modal-content bg-white text-dark shadow-lg">
+              <div className="modal-header border-0 py-3 d-flex justify-content-between align-items-center">
+                <h5 className="modal-title font-weight-bold mb-0">
+                  <i className="fas fa-user-plus mr-2"></i> Add Team Member (Multer, Formik, Joi & Mongoose)
                 </h5>
-                <button type="button" className="close text-light" onClick={() => setShowAddModal(false)}>
-                  <span>&times;</span>
+                <button type="button" className="close" aria-label="Close" onClick={() => setShowAddModal(false)} title="Close Modal">
+                  <span aria-hidden="true">&times;</span>
                 </button>
               </div>
 
@@ -191,65 +191,73 @@ export function Team({
                 <form onSubmit={addFormik.handleSubmit}>
                   <div className="form-row">
                     <div className="form-group col-md-6">
-                      <label className="text-warning font-weight-bold">Full Name</label>
+                      <label className="font-weight-bold">Full Name *</label>
                       <input
                         type="text"
                         name="name"
-                        className="form-control bg-secondary text-light border-0"
+                        className="form-control"
                         placeholder="e.g. Javed Khan"
                         value={addFormik.values.name}
                         onChange={addFormik.handleChange}
+                        onBlur={addFormik.handleBlur}
                       />
+                      {addFormik.touched.name && addFormik.errors.name && (
+                        <small className="text-danger font-weight-bold d-block mt-1">{String(addFormik.errors.name)}</small>
+                      )}
                     </div>
                     <div className="form-group col-md-6">
-                      <label className="text-warning font-weight-bold">Role / Title</label>
+                      <label className="font-weight-bold">Role / Title *</label>
                       <input
                         type="text"
                         name="role"
-                        className="form-control bg-secondary text-light border-0"
+                        className="form-control"
                         placeholder="e.g. Lead Full-Stack Engineer"
                         value={addFormik.values.role}
                         onChange={addFormik.handleChange}
+                        onBlur={addFormik.handleBlur}
                       />
+                      {addFormik.touched.role && addFormik.errors.role && (
+                        <small className="text-danger font-weight-bold d-block mt-1">{String(addFormik.errors.role)}</small>
+                      )}
                     </div>
                   </div>
 
                   {/* Social Media Link Fields */}
                   <div className="form-row">
                     <div className="form-group col-md-4">
-                      <label className="text-warning font-weight-bold">
+                      <label className="font-weight-bold">
                         <i className="fab fa-instagram text-danger mr-1"></i> Instagram Link
                       </label>
                       <input
                         type="text"
                         name="instagramLink"
-                        className="form-control bg-secondary text-light border-0"
+                        className="form-control"
                         placeholder="https://www.instagram.com/javed_khan_7786/"
                         value={addFormik.values.instagramLink}
                         onChange={addFormik.handleChange}
                       />
                     </div>
                     <div className="form-group col-md-4">
-                      <label className="text-warning font-weight-bold">
-                        <i className="fab fa-github text-light mr-1"></i> GitHub Link
+                      <label className="font-weight-bold">
+                        <i className="fab fa-github text-dark mr-1"></i> GitHub Link
                       </label>
                       <input
                         type="text"
                         name="githubLink"
-                        className="form-control bg-secondary text-light border-0"
+                        className="form-control"
                         placeholder="https://github.com"
                         value={addFormik.values.githubLink}
                         onChange={addFormik.handleChange}
                       />
                     </div>
                     <div className="form-group col-md-4">
-                      <label className="text-warning font-weight-bold">
+                      <label className="font-weight-bold">
                         <i className="fab fa-linkedin text-info mr-1"></i> LinkedIn Link
                       </label>
                       <input
                         type="text"
                         name="linkedinLink"
-                        className="form-control bg-secondary text-light border-0"
+                        className="form-control"
                         placeholder="https://linkedin.com"
                         value={addFormik.values.linkedinLink}
                         onChange={addFormik.handleChange}
@@ -259,11 +267,11 @@ export function Team({
 
                   {/* Multer Upload */}
                   <div className="form-group">
-                    <label className="text-warning font-weight-bold">Profile Photo File (Multer Upload)</label>
+                    <label className="font-weight-bold">Profile Photo File (Multer Upload)</label>
                     <input
                       type="file"
                       accept="image/*"
-                      className="form-control-file text-secondary"
+                      className="form-control-file"
                       onChange={handleFileChange}
                     />
                     {filePreview && (
@@ -274,19 +282,23 @@ export function Team({
                   </div>
 
                   <div className="form-group">
-                    <label className="text-warning font-weight-bold">Bio Description</label>
+                    <label className="font-weight-bold">Bio Description *</label>
                     <textarea
                       name="desc"
                       rows={3}
-                      className="form-control bg-secondary text-light border-0"
+                      className="form-control"
                       placeholder="Bio details..."
                       value={addFormik.values.desc}
                       onChange={addFormik.handleChange}
+                      onBlur={addFormik.handleBlur}
                     />
+                    {addFormik.touched.desc && addFormik.errors.desc && (
+                      <small className="text-danger font-weight-bold d-block mt-1">{String(addFormik.errors.desc)}</small>
+                    )}
                   </div>
 
-                  <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase py-2">
-                    <i className="fas fa-plus mr-1"></i> Add Team Member via Multer & Formik
+                  <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase py-2.5 mt-3">
+                    <i className="fas fa-plus mr-1"></i> Add Team Member (Validated)
                   </button>
                 </form>
               </div>
@@ -295,17 +307,17 @@ export function Team({
         </div>
       )}
 
-      {/* Admin Edit Team Member Modal */}
+      {/* Admin Edit Team Member Modal with Prominent Close Button */}
       {editingMember && (
-        <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.85)', zIndex: 1050 }}>
+        <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.65)', zIndex: 1050 }}>
           <div className="modal-dialog modal-dialog-centered modal-lg">
-            <div className="modal-content bg-dark text-light border-warning shadow-lg">
-              <div className="modal-header border-warning py-3">
-                <h5 className="modal-title text-warning font-weight-bold">
+            <div className="modal-content bg-white text-dark shadow-lg">
+              <div className="modal-header border-0 py-3 d-flex justify-content-between align-items-center">
+                <h5 className="modal-title font-weight-bold mb-0">
                   <i className="fas fa-edit mr-2"></i> Edit Team Member & Social Media Links
                 </h5>
-                <button type="button" className="close text-light" onClick={() => setEditingMember(null)}>
-                  <span>&times;</span>
+                <button type="button" className="close" aria-label="Close" onClick={() => setEditingMember(null)} title="Close Modal">
+                  <span aria-hidden="true">&times;</span>
                 </button>
               </div>
 
@@ -313,61 +325,69 @@ export function Team({
                 <form onSubmit={editFormik.handleSubmit}>
                   <div className="form-row">
                     <div className="form-group col-md-6">
-                      <label className="text-warning font-weight-bold">Full Name</label>
+                      <label className="font-weight-bold">Full Name *</label>
                       <input
                         type="text"
                         name="name"
-                        className="form-control bg-secondary text-light border-0"
+                        className="form-control"
                         value={editFormik.values.name}
                         onChange={editFormik.handleChange}
+                        onBlur={editFormik.handleBlur}
                       />
+                      {editFormik.touched.name && editFormik.errors.name && (
+                        <small className="text-danger font-weight-bold d-block mt-1">{String(editFormik.errors.name)}</small>
+                      )}
                     </div>
                     <div className="form-group col-md-6">
-                      <label className="text-warning font-weight-bold">Role / Title</label>
+                      <label className="font-weight-bold">Role / Title *</label>
                       <input
                         type="text"
                         name="role"
-                        className="form-control bg-secondary text-light border-0"
+                        className="form-control"
                         value={editFormik.values.role}
                         onChange={editFormik.handleChange}
+                        onBlur={editFormik.handleBlur}
                       />
+                      {editFormik.touched.role && editFormik.errors.role && (
+                        <small className="text-danger font-weight-bold d-block mt-1">{String(editFormik.errors.role)}</small>
+                      )}
                     </div>
                   </div>
 
                   {/* Social Media Link Fields */}
                   <div className="form-row">
                     <div className="form-group col-md-4">
-                      <label className="text-warning font-weight-bold">
+                      <label className="font-weight-bold">
                         <i className="fab fa-instagram text-danger mr-1"></i> Instagram Link
                       </label>
                       <input
                         type="text"
                         name="instagramLink"
-                        className="form-control bg-secondary text-light border-0"
+                        className="form-control"
                         value={editFormik.values.instagramLink}
                         onChange={editFormik.handleChange}
                       />
                     </div>
                     <div className="form-group col-md-4">
-                      <label className="text-warning font-weight-bold">
-                        <i className="fab fa-github text-light mr-1"></i> GitHub Link
+                      <label className="font-weight-bold">
+                        <i className="fab fa-github text-dark mr-1"></i> GitHub Link
                       </label>
                       <input
                         type="text"
                         name="githubLink"
-                        className="form-control bg-secondary text-light border-0"
+                        className="form-control"
                         value={editFormik.values.githubLink}
                         onChange={editFormik.handleChange}
                       />
                     </div>
                     <div className="form-group col-md-4">
-                      <label className="text-warning font-weight-bold">
+                      <label className="font-weight-bold">
                         <i className="fab fa-linkedin text-info mr-1"></i> LinkedIn Link
                       </label>
                       <input
                         type="text"
                         name="linkedinLink"
-                        className="form-control bg-secondary text-light border-0"
+                        className="form-control"
                         value={editFormik.values.linkedinLink}
                         onChange={editFormik.handleChange}
                       />
@@ -376,27 +396,31 @@ export function Team({
 
                   {/* Multer Upload */}
                   <div className="form-group">
-                    <label className="text-warning font-weight-bold">Change Profile Photo File (Multer Upload)</label>
+                    <label className="font-weight-bold">Change Profile Photo File (Multer Upload)</label>
                     <input
                       type="file"
                       accept="image/*"
-                      className="form-control-file text-secondary"
+                      className="form-control-file"
                       onChange={handleFileChange}
                     />
                   </div>
 
                   <div className="form-group">
-                    <label className="text-warning font-weight-bold">Bio Description</label>
+                    <label className="font-weight-bold">Bio Description *</label>
                     <textarea
                       name="desc"
                       rows={3}
-                      className="form-control bg-secondary text-light border-0"
+                      className="form-control"
                       value={editFormik.values.desc}
                       onChange={editFormik.handleChange}
+                      onBlur={editFormik.handleBlur}
                     />
+                    {editFormik.touched.desc && editFormik.errors.desc && (
+                      <small className="text-danger font-weight-bold d-block mt-1">{String(editFormik.errors.desc)}</small>
+                    )}
                   </div>
 
-                  <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase py-2">
+                  <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase py-2.5 mt-3">
                     <i className="fas fa-save mr-1"></i> Save Member & Social Links
                   </button>
                 </form>

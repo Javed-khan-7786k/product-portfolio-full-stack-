@@ -36,10 +36,10 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
       githubLink: 'https://github.com'
     },
     validationSchema: Yup.object({
-      name: Yup.string().required('Product name is required'),
+      name: Yup.string().min(3, 'Product name must be at least 3 characters').required('Product name is required'),
       subtitle: Yup.string().required('Subtitle is required'),
       category: Yup.string().required('Category is required'),
-      description: Yup.string().min(5, 'Description is required').required('Description is required')
+      description: Yup.string().min(10, 'Description must be at least 10 characters').required('Description is required')
     }),
     onSubmit: async (values, { resetForm }) => {
       if (!onAddProduct) return;
@@ -54,7 +54,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
 
       const res = await onAddProduct(formData);
       if (res.success) {
-        setFeedbackMsg('✨ Product created & uploaded with Multer!');
+        setFeedbackMsg('✨ Product created & validated via Formik, Joi & Mongoose!');
         resetForm();
         setSelectedFile(null);
         setFilePreview(null);
@@ -78,9 +78,9 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
       githubLink: editingProduct?.githubLink || 'https://github.com'
     },
     validationSchema: Yup.object({
-      name: Yup.string().required('Product name is required'),
+      name: Yup.string().min(3, 'Product name must be at least 3 characters').required('Product name is required'),
       subtitle: Yup.string().required('Subtitle is required'),
-      description: Yup.string().min(5, 'Description is required').required('Description is required')
+      description: Yup.string().min(10, 'Description must be at least 10 characters').required('Description is required')
     }),
     onSubmit: async (values) => {
       if (!onEditProduct || !editingProduct) return;
@@ -169,17 +169,23 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
         ))}
       </div>
 
-      {/* Admin Add Product Modal */}
+      {/* Admin Add Product Modal with Prominent Close Button */}
       {showAddModal && (
         <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.65)', zIndex: 1050 }}>
           <div className="modal-dialog modal-dialog-centered modal-lg">
             <div className="modal-content bg-white text-dark shadow-lg">
-              <div className="modal-header border-0 py-3">
-                <h5 className="modal-title font-weight-bold">
-                  <i className="fas fa-file-upload mr-2"></i> Add Product (Multer Upload & Social Links)
+              <div className="modal-header border-0 py-3 d-flex justify-content-between align-items-center">
+                <h5 className="modal-title font-weight-bold mb-0">
+                  <i className="fas fa-file-upload mr-2"></i> Add Product (Multer, Formik, Joi & Mongoose)
                 </h5>
-                <button type="button" className="close text-light" onClick={() => setShowAddModal(false)}>
-                  <span>&times;</span>
+                <button
+                  type="button"
+                  className="close"
+                  aria-label="Close Modal"
+                  onClick={() => setShowAddModal(false)}
+                  title="Close Modal"
+                >
+                  <span aria-hidden="true">&times;</span>
                 </button>
               </div>
 
@@ -189,7 +195,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                 <form onSubmit={addFormik.handleSubmit}>
                   <div className="form-row">
                     <div className="form-group col-md-6">
-                      <label className="font-weight-bold">Product Name</label>
+                      <label className="font-weight-bold">Product Name *</label>
                       <input
                         type="text"
                         name="name"
@@ -197,10 +203,14 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                         placeholder="e.g. Aura Studio Pro"
                         value={addFormik.values.name}
                         onChange={addFormik.handleChange}
+                        onBlur={addFormik.handleBlur}
                       />
+                      {addFormik.touched.name && addFormik.errors.name && (
+                        <small className="text-danger font-weight-bold d-block mt-1">{String(addFormik.errors.name)}</small>
+                      )}
                     </div>
                     <div className="form-group col-md-6">
-                      <label className="font-weight-bold">Category</label>
+                      <label className="font-weight-bold">Category *</label>
                       <select
                         name="category"
                         className="form-control"
@@ -216,7 +226,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                   </div>
 
                   <div className="form-group">
-                    <label className="font-weight-bold">Subtitle / Tagline</label>
+                    <label className="font-weight-bold">Subtitle / Tagline *</label>
                     <input
                       type="text"
                       name="subtitle"
@@ -224,7 +234,11 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                       placeholder="Short tagline..."
                       value={addFormik.values.subtitle}
                       onChange={addFormik.handleChange}
+                      onBlur={addFormik.handleBlur}
                     />
+                    {addFormik.touched.subtitle && addFormik.errors.subtitle && (
+                      <small className="text-danger font-weight-bold d-block mt-1">{String(addFormik.errors.subtitle)}</small>
+                    )}
                   </div>
 
                   {/* Social Media Link Inputs */}
@@ -259,7 +273,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
 
                   {/* Multer Image File Upload */}
                   <div className="form-group">
-                    <label className="font-weight-bold">Product Image File (Multer Upload)</label>
+                    <label className="font-weight-bold">Product Image File (Multer Engine)</label>
                     <input
                       type="file"
                       accept="image/*"
@@ -274,19 +288,23 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                   </div>
 
                   <div className="form-group">
-                    <label className="font-weight-bold">Description</label>
+                    <label className="font-weight-bold">Description *</label>
                     <textarea
                       name="description"
                       rows={3}
                       className="form-control"
-                      placeholder="Detailed description..."
+                      placeholder="Detailed product description..."
                       value={addFormik.values.description}
                       onChange={addFormik.handleChange}
+                      onBlur={addFormik.handleBlur}
                     />
+                    {addFormik.touched.description && addFormik.errors.description && (
+                      <small className="text-danger font-weight-bold d-block mt-1">{String(addFormik.errors.description)}</small>
+                    )}
                   </div>
 
                   <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase py-2.5 mt-4">
-                    <i className="fas fa-cloud-upload-alt mr-1"></i> Save Product via Multer & Formik
+                    <i className="fas fa-cloud-upload-alt mr-1"></i> Save Product (Validated via Formik, Joi & Mongoose)
                   </button>
                 </form>
               </div>
@@ -295,17 +313,23 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
         </div>
       )}
 
-      {/* Admin Edit Product Modal */}
+      {/* Admin Edit Product Modal with Prominent Close Button */}
       {editingProduct && (
         <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.65)', zIndex: 1050 }}>
           <div className="modal-dialog modal-dialog-centered modal-lg">
             <div className="modal-content bg-white text-dark shadow-lg">
-              <div className="modal-header border-0 py-3">
-                <h5 className="modal-title font-weight-bold">
+              <div className="modal-header border-0 py-3 d-flex justify-content-between align-items-center">
+                <h5 className="modal-title font-weight-bold mb-0">
                   <i className="fas fa-edit mr-2"></i> Edit Product & Social Links
                 </h5>
-                <button type="button" className="close text-light" onClick={() => setEditingProduct(null)}>
-                  <span>&times;</span>
+                <button
+                  type="button"
+                  className="close"
+                  aria-label="Close Modal"
+                  onClick={() => setEditingProduct(null)}
+                  title="Close Modal"
+                >
+                  <span aria-hidden="true">&times;</span>
                 </button>
               </div>
 
@@ -313,17 +337,21 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                 <form onSubmit={editFormik.handleSubmit}>
                   <div className="form-row">
                     <div className="form-group col-md-6">
-                      <label className="font-weight-bold">Product Name</label>
+                      <label className="font-weight-bold">Product Name *</label>
                       <input
                         type="text"
                         name="name"
                         className="form-control"
                         value={editFormik.values.name}
                         onChange={editFormik.handleChange}
+                        onBlur={editFormik.handleBlur}
                       />
+                      {editFormik.touched.name && editFormik.errors.name && (
+                        <small className="text-danger font-weight-bold d-block mt-1">{String(editFormik.errors.name)}</small>
+                      )}
                     </div>
                     <div className="form-group col-md-6">
-                      <label className="font-weight-bold">Category</label>
+                      <label className="font-weight-bold">Category *</label>
                       <select
                         name="category"
                         className="form-control"
@@ -339,14 +367,18 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                   </div>
 
                   <div className="form-group">
-                    <label className="font-weight-bold">Subtitle</label>
+                    <label className="font-weight-bold">Subtitle *</label>
                     <input
                       type="text"
                       name="subtitle"
                       className="form-control"
                       value={editFormik.values.subtitle}
                       onChange={editFormik.handleChange}
+                      onBlur={editFormik.handleBlur}
                     />
+                    {editFormik.touched.subtitle && editFormik.errors.subtitle && (
+                      <small className="text-danger font-weight-bold d-block mt-1">{String(editFormik.errors.subtitle)}</small>
+                    )}
                   </div>
 
                   {/* Social Media Link Inputs */}
@@ -379,7 +411,7 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
 
                   {/* Multer Upload */}
                   <div className="form-group">
-                    <label className="font-weight-bold">Change Image File (Multer Upload)</label>
+                    <label className="font-weight-bold">Change Image File (Multer Engine)</label>
                     <input
                       type="file"
                       accept="image/*"
@@ -389,14 +421,18 @@ export function Project({ Data, search_data, adminToken, onAddProduct, onEditPro
                   </div>
 
                   <div className="form-group">
-                    <label className="font-weight-bold">Description</label>
+                    <label className="font-weight-bold">Description *</label>
                     <textarea
                       name="description"
                       rows={3}
                       className="form-control"
                       value={editFormik.values.description}
                       onChange={editFormik.handleChange}
+                      onBlur={editFormik.handleBlur}
                     />
+                    {editFormik.touched.description && editFormik.errors.description && (
+                      <small className="text-danger font-weight-bold d-block mt-1">{String(editFormik.errors.description)}</small>
+                    )}
                   </div>
 
                   <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase py-2.5 mt-4">

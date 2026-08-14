@@ -29,7 +29,7 @@ export function Skills({
   const skillsToDisplay = skillsList && skillsList.length > 0 ? skillsList : initialSkillData;
   const filtered_data = search_data(skillsToDisplay, Data);
 
-  // Formik for Add Skill
+  // Formik for Add Skill with validation
   const addFormik = useFormik({
     initialValues: {
       name: '',
@@ -37,9 +37,9 @@ export function Skills({
       desc: ''
     },
     validationSchema: Yup.object({
-      name: Yup.string().required('Skill name is required'),
+      name: Yup.string().min(2, 'Skill name must be at least 2 characters').required('Skill name is required'),
       icon: Yup.string().required('Icon class is required'),
-      desc: Yup.string().min(5, 'Description is required').required('Description is required')
+      desc: Yup.string().min(5, 'Description must be at least 5 characters').required('Description is required')
     }),
     onSubmit: async (values, { resetForm }) => {
       if (onAddSkill) {
@@ -59,9 +59,9 @@ export function Skills({
       desc: editingSkill?.desc || ''
     },
     validationSchema: Yup.object({
-      name: Yup.string().required('Skill name is required'),
+      name: Yup.string().min(2, 'Skill name must be at least 2 characters').required('Skill name is required'),
       icon: Yup.string().required('Icon class is required'),
-      desc: Yup.string().min(5, 'Description is required').required('Description is required')
+      desc: Yup.string().min(5, 'Description must be at least 5 characters').required('Description is required')
     }),
     onSubmit: async (values) => {
       if (onEditSkill && editingSkill) {
@@ -111,7 +111,7 @@ export function Skills({
                   onClick={() => setShowAddModal(true)}
                   className="btn btn-warning text-dark font-weight-bold px-4 py-2 text-uppercase shadow-sm"
                 >
-                  <i className="fas fa-plus-circle mr-2"></i> Admin: Add New Skill (Formik)
+                  <i className="fas fa-plus-circle mr-2"></i> Admin: Add New Skill (Formik & Joi)
                 </button>
               </div>
             )}
@@ -131,39 +131,43 @@ export function Skills({
         </div>
       </div>
 
-      {/* Admin Add Skill Modal */}
+      {/* Admin Add Skill Modal with Prominent Close Button */}
       {showAddModal && (
-        <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.8)', zIndex: 1050 }}>
+        <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.65)', zIndex: 1050 }}>
           <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content bg-dark text-light border-warning">
-              <div className="modal-header border-warning">
-                <h5 className="modal-title text-warning font-weight-bold">
-                  <i className="fas fa-plus-circle mr-2"></i> Add Skill (Formik & Joi)
+            <div className="modal-content bg-white text-dark shadow-lg">
+              <div className="modal-header border-0 py-3 d-flex justify-content-between align-items-center">
+                <h5 className="modal-title font-weight-bold mb-0">
+                  <i className="fas fa-plus-circle mr-2"></i> Add Skill (Formik, Joi & Mongoose)
                 </h5>
-                <button type="button" className="close text-light" onClick={() => setShowAddModal(false)}>
-                  <span>&times;</span>
+                <button type="button" className="close" aria-label="Close" onClick={() => setShowAddModal(false)} title="Close Modal">
+                  <span aria-hidden="true">&times;</span>
                 </button>
               </div>
 
-              <div className="modal-body text-left">
+              <div className="modal-body text-left p-4">
                 <form onSubmit={addFormik.handleSubmit}>
                   <div className="form-group">
-                    <label className="text-warning font-weight-bold">Skill Name</label>
+                    <label className="font-weight-bold">Skill Name *</label>
                     <input
                       type="text"
                       name="name"
-                      className="form-control bg-secondary text-light border-0"
+                      className="form-control"
                       placeholder="e.g. Full-Stack Development"
                       value={addFormik.values.name}
                       onChange={addFormik.handleChange}
+                      onBlur={addFormik.handleBlur}
                     />
+                    {addFormik.touched.name && addFormik.errors.name && (
+                      <small className="text-danger font-weight-bold d-block mt-1">{String(addFormik.errors.name)}</small>
+                    )}
                   </div>
 
                   <div className="form-group">
-                    <label className="text-warning font-weight-bold">FontAwesome Icon Class</label>
+                    <label className="font-weight-bold">FontAwesome Icon Class *</label>
                     <select
                       name="icon"
-                      className="form-control bg-secondary text-light border-0"
+                      className="form-control"
                       value={addFormik.values.icon}
                       onChange={addFormik.handleChange}
                     >
@@ -177,19 +181,23 @@ export function Skills({
                   </div>
 
                   <div className="form-group">
-                    <label className="text-warning font-weight-bold">Description</label>
+                    <label className="font-weight-bold">Description *</label>
                     <textarea
                       name="desc"
                       rows={3}
-                      className="form-control bg-secondary text-light border-0"
+                      className="form-control"
                       placeholder="Skill description..."
                       value={addFormik.values.desc}
                       onChange={addFormik.handleChange}
+                      onBlur={addFormik.handleBlur}
                     />
+                    {addFormik.touched.desc && addFormik.errors.desc && (
+                      <small className="text-danger font-weight-bold d-block mt-1">{String(addFormik.errors.desc)}</small>
+                    )}
                   </div>
 
-                  <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase">
-                    <i className="fas fa-plus mr-1"></i> Add Skill via Formik
+                  <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase py-2 mt-3">
+                    <i className="fas fa-plus mr-1"></i> Add Skill (Validated)
                   </button>
                 </form>
               </div>
@@ -198,38 +206,42 @@ export function Skills({
         </div>
       )}
 
-      {/* Admin Edit Skill Modal */}
+      {/* Admin Edit Skill Modal with Prominent Close Button */}
       {editingSkill && (
-        <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.8)', zIndex: 1050 }}>
+        <div className="modal show d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(0,0,0,0.65)', zIndex: 1050 }}>
           <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content bg-dark text-light border-warning">
-              <div className="modal-header border-warning">
-                <h5 className="modal-title text-warning font-weight-bold">
+            <div className="modal-content bg-white text-dark shadow-lg">
+              <div className="modal-header border-0 py-3 d-flex justify-content-between align-items-center">
+                <h5 className="modal-title font-weight-bold mb-0">
                   <i className="fas fa-edit mr-2"></i> Edit Skill
                 </h5>
-                <button type="button" className="close text-light" onClick={() => setEditingSkill(null)}>
-                  <span>&times;</span>
+                <button type="button" className="close" aria-label="Close" onClick={() => setEditingSkill(null)} title="Close Modal">
+                  <span aria-hidden="true">&times;</span>
                 </button>
               </div>
 
-              <div className="modal-body text-left">
+              <div className="modal-body text-left p-4">
                 <form onSubmit={editFormik.handleSubmit}>
                   <div className="form-group">
-                    <label className="text-warning font-weight-bold">Skill Name</label>
+                    <label className="font-weight-bold">Skill Name *</label>
                     <input
                       type="text"
                       name="name"
-                      className="form-control bg-secondary text-light border-0"
+                      className="form-control"
                       value={editFormik.values.name}
                       onChange={editFormik.handleChange}
+                      onBlur={editFormik.handleBlur}
                     />
+                    {editFormik.touched.name && editFormik.errors.name && (
+                      <small className="text-danger font-weight-bold d-block mt-1">{String(editFormik.errors.name)}</small>
+                    )}
                   </div>
 
                   <div className="form-group">
-                    <label className="text-warning font-weight-bold">FontAwesome Icon Class</label>
+                    <label className="font-weight-bold">FontAwesome Icon Class *</label>
                     <select
                       name="icon"
-                      className="form-control bg-secondary text-light border-0"
+                      className="form-control"
                       value={editFormik.values.icon}
                       onChange={editFormik.handleChange}
                     >
@@ -243,17 +255,21 @@ export function Skills({
                   </div>
 
                   <div className="form-group">
-                    <label className="text-warning font-weight-bold">Description</label>
+                    <label className="font-weight-bold">Description *</label>
                     <textarea
                       name="desc"
                       rows={3}
-                      className="form-control bg-secondary text-light border-0"
+                      className="form-control"
                       value={editFormik.values.desc}
                       onChange={editFormik.handleChange}
+                      onBlur={editFormik.handleBlur}
                     />
+                    {editFormik.touched.desc && editFormik.errors.desc && (
+                      <small className="text-danger font-weight-bold d-block mt-1">{String(editFormik.errors.desc)}</small>
+                    )}
                   </div>
 
-                  <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase">
+                  <button type="submit" className="btn btn-warning btn-block font-weight-bold text-dark text-uppercase py-2 mt-3">
                     <i className="fas fa-save mr-1"></i> Save Skill Changes
                   </button>
                 </form>
