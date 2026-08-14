@@ -67,179 +67,115 @@ export function Login({ onLoginSuccess }: LoginProps) {
   };
 
   return (
-    <div
-      className="container-fluid d-flex align-items-center justify-content-center mt-5 pt-4 mb-5"
-      style={{ minHeight: '80vh' }}
-    >
-      <div className="container">
-        <div className="row justify-content-center">
-          <div className="col-lg-5 col-md-7 col-sm-10">
-            {/* Dark Slate Ambient Glowing Card Container */}
-            <div
-              className="card shadow-lg rounded-lg"
-              style={{
-                backgroundColor: '#1f2937',
-                color: '#ffffff',
-                borderRadius: '16px',
-                border: '2px solid #ffc107',
-                boxShadow: '0 15px 35px rgba(255, 193, 7, 0.25)'
-              }}
-            >
-              {/* Card Header */}
-              <div
-                className="card-header text-center py-4 rounded-top"
-                style={{ backgroundColor: '#111827', borderBottom: '2px solid #ffc107' }}
-              >
-                <div
-                  className="d-inline-block p-3 rounded-circle mb-3 shadow-sm"
-                  style={{ width: '75px', height: '75px', backgroundColor: '#374151', border: '2px solid #ffc107' }}
-                >
-                  <i className="fas fa-user-shield text-warning fa-2x mt-1" style={{ color: '#ffc107' }}></i>
-                </div>
-                <h2 className="font-weight-bold text-uppercase mb-1" style={{ color: '#ffc107', letterSpacing: '1px' }}>
-                  ADMIN PORTAL
-                </h2>
-                <span className="badge px-3 py-1 font-weight-bold" style={{ backgroundColor: '#ffc107', color: '#111827', fontSize: '0.85rem' }}>
-                  Role-Based JWT Security
-                </span>
-              </div>
-
-              {/* Card Body */}
-              <div className="card-body p-4 p-md-5" style={{ backgroundColor: '#1f2937' }}>
-                {errorMsg && (
-                  <div className="alert alert-danger font-weight-bold text-center border-0 shadow-sm" role="alert">
-                    <i className="fas fa-exclamation-triangle mr-2"></i> {errorMsg}
-                  </div>
-                )}
-
-                {successMsg && (
-                  <div className="alert alert-success font-weight-bold text-center border-0 shadow-sm" role="alert">
-                    <i className="fas fa-check-circle mr-2"></i> {successMsg}
-                  </div>
-                )}
-
-                <form onSubmit={formik.handleSubmit}>
-                  {/* Username Field */}
-                  <div className="form-group mb-4">
-                    <label className="font-weight-bold small text-uppercase d-block" style={{ color: '#ffc107' }}>
-                      <i className="fas fa-user mr-2"></i> Admin Username
-                    </label>
-                    <div className="input-group">
-                      <input
-                        type="text"
-                        name="username"
-                        className="form-control py-4 font-weight-bold"
-                        placeholder="Enter admin username"
-                        value={formik.values.username}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        style={{
-                          backgroundColor: '#111827',
-                          color: '#ffffff',
-                          border: '1px solid #4b5563',
-                          fontSize: '1rem'
-                        }}
-                      />
-                    </div>
-                    {formik.touched.username && formik.errors.username && (
-                      <small className="text-danger font-weight-bold mt-1 d-block">
-                        <i className="fas fa-info-circle mr-1"></i> {formik.errors.username}
-                      </small>
-                    )}
-                  </div>
-
-                  {/* Password Field */}
-                  <div className="form-group mb-4">
-                    <label className="font-weight-bold small text-uppercase d-block" style={{ color: '#ffc107' }}>
-                      <i className="fas fa-key mr-2"></i> Password
-                    </label>
-                    <div className="input-group">
-                      <input
-                        type={showPassword ? 'text' : 'password'}
-                        name="password"
-                        className="form-control py-4 font-weight-bold"
-                        placeholder="Enter password"
-                        value={formik.values.password}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        style={{
-                          backgroundColor: '#111827',
-                          color: '#ffffff',
-                          border: '1px solid #4b5563',
-                          fontSize: '1rem'
-                        }}
-                      />
-                      <div className="input-group-append">
-                        <button
-                          type="button"
-                          className="btn px-3"
-                          onClick={() => setShowPassword(!showPassword)}
-                          title={showPassword ? 'Hide Password' : 'Show Password'}
-                          style={{ backgroundColor: '#374151', color: '#ffc107', border: '1px solid #4b5563' }}
-                        >
-                          <i className={`fas ${showPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
-                        </button>
-                      </div>
-                    </div>
-                    {formik.touched.password && formik.errors.password && (
-                      <small className="text-danger font-weight-bold mt-1 d-block">
-                        <i className="fas fa-info-circle mr-1"></i> {formik.errors.password}
-                      </small>
-                    )}
-                  </div>
-
-                  {/* Submit Button */}
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="btn btn-block font-weight-bold py-3 text-uppercase shadow-sm"
-                    style={{
-                      backgroundColor: '#ffc107',
-                      color: '#111827',
-                      fontSize: '1rem',
-                      letterSpacing: '1px',
-                      border: 'none'
-                    }}
-                  >
-                    {loading ? (
-                      <>
-                        <i className="fas fa-spinner fa-spin mr-2"></i> Authenticating...
-                      </>
-                    ) : (
-                      <>
-                        <i className="fas fa-lock mr-2"></i> Login to Admin Console
-                      </>
-                    )}
-                  </button>
-                </form>
-
-                {/* Auto-fill Helper Button */}
-                <div className="text-center mt-4 pt-3" style={{ borderTop: '1px solid #4b5563' }}>
-                  <button
-                    type="button"
-                    onClick={handleAutoFill}
-                    className="btn btn-outline-warning btn-sm font-weight-bold"
-                    style={{ color: '#ffc107', borderColor: '#ffc107' }}
-                  >
-                    <i className="fas fa-magic mr-1"></i> Auto-fill Demo Credentials (admin / admin123)
-                  </button>
-                </div>
-              </div>
-
-              {/* Card Footer */}
-              <div
-                className="card-footer text-center py-3 rounded-bottom"
-                style={{ backgroundColor: '#111827', borderTop: '1px solid #374151', color: '#9ca3af' }}
-              >
-                <small style={{ color: '#9ca3af' }}>
-                  Protected by <strong style={{ color: '#ffc107' }}>Mongoose Schemas, Joi & JWT Middleware</strong>
-                </small>
-              </div>
-            </div>
+    <section className="mt-5 bg-light p-5" style={{ minHeight: '80vh' }}>
+      <div className="container-fluid">
+        <div className="row">
+          <div className="col-lg-12 text-center mb-3">
+            <h1 className="display-3 text-capitalize text-warning">Admin Login</h1>
+            <p className="lead text-secondary">
+              Authorized Portal Access for Portfolio Content Management & Operations
+            </p>
           </div>
         </div>
       </div>
-    </div>
+
+      <div className="row justify-content-center">
+        <div className="col-lg-6 col-md-8 col-sm-10">
+          <div className="text-center text-secondary mb-3">
+            <h2>Admin Credentials Portal</h2>
+            <p>Role-Based JWT Security & Mongoose Verification</p>
+          </div>
+
+          {errorMsg && (
+            <div className="alert alert-danger font-weight-bold text-center mb-4" role="alert">
+              <i className="fas fa-exclamation-triangle mr-2"></i> {errorMsg}
+            </div>
+          )}
+
+          {successMsg && (
+            <div className="alert alert-success font-weight-bold text-center mb-4" role="alert">
+              <i className="fas fa-check-circle mr-2"></i> {successMsg}
+            </div>
+          )}
+
+          <form className="text-muted" onSubmit={formik.handleSubmit}>
+            <div className="form-group">
+              <label htmlFor="username">
+                <i className="fas fa-user mr-1 text-warning"></i> Admin Username
+              </label>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                className="form-control"
+                placeholder="Enter admin username (default: admin)"
+                value={formik.values.username}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+              />
+              {formik.touched.username && formik.errors.username && (
+                <small className="text-danger font-weight-bold d-block mt-1">{formik.errors.username}</small>
+              )}
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="password">
+                <i className="fas fa-key mr-1 text-warning"></i> Password
+              </label>
+              <div className="input-group">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  id="password"
+                  name="password"
+                  className="form-control"
+                  placeholder="Enter admin password (default: admin123)"
+                  value={formik.values.password}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                />
+                <div className="input-group-append">
+                  <button
+                    type="button"
+                    className="btn btn-outline-secondary"
+                    onClick={() => setShowPassword(!showPassword)}
+                    title={showPassword ? 'Hide Password' : 'Show Password'}
+                  >
+                    <i className={`fas ${showPassword ? 'fa-eye-slash' : 'fa-eye'} text-warning`}></i>
+                  </button>
+                </div>
+              </div>
+              {formik.touched.password && formik.errors.password && (
+                <small className="text-danger font-weight-bold d-block mt-1">{formik.errors.password}</small>
+              )}
+            </div>
+
+            <button
+              className="btn btn-outline-warning btn-block font-weight-bold py-2 mt-4 text-uppercase"
+              type="submit"
+              disabled={loading}
+            >
+              {loading ? (
+                <>
+                  <i className="fas fa-spinner fa-spin mr-2"></i> Authenticating...
+                </>
+              ) : (
+                <>
+                  <i className="fas fa-lock mr-2"></i> Login to Admin Console
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleAutoFill}
+              className="btn btn-warning btn-block font-weight-bold text-dark py-2 mt-3 text-uppercase"
+            >
+              <i className="fas fa-magic mr-2"></i> Auto-fill Demo Credentials (admin / admin123)
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
   );
 }
 
