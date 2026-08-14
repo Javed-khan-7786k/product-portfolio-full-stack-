@@ -1,78 +1,42 @@
-import { useParams } from "react-router-dom";
-import { skill } from "../data/skills";
-function skill_Details() {
-    const { id } = useParams();
-    const data = skill.filter((t) => t.id == parseInt(id))
-    return (
-        <>
-            {/* <!-- skill  seection --> */}
-            <section className="bg-light mt-3 pt-5 ">
-                <div className="container-fluid">
-                    <div className="row">
-                        <div className="col-lg-12 text-center mt-3">
-                            <h1 className="display-4 text-capitalize text-warning">skills</h1>
-                            <p className="lead text-secondary">Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem id
-                                libero
-                                optio.</p>
+import React from "react";
+import { useParams, Link } from "react-router-dom";
+import { skill as skillData } from "../data/skills";
 
-                        </div>
-                    </div>
-                    <div className="row text-center justify-content-center align-items-center">
-                        <div className="col-lg-4 col-sm-10 max-auto mt-5"><i className={`fas ${data[0].icon} fa-6x text-warning mb-3`}></i>
-                            <h1 className="text-secondary">{data[0].name}</h1>
-                            <p className="text-muted">
-                                {data[0].desc}
-                            </p>
-                        </div>
+export function SkillDetails() {
+  const { id } = useParams<{ id: string }>();
+  const foundSkill = skillData.find((t) => String(t.id) === String(id) || String((t as any)._id) === String(id)) || skillData[0];
 
+  return (
+    <div className="container-fluid mt-5 pt-5 mb-5" style={{ minHeight: '80vh' }}>
+      <div className="container">
+        {/* Back Link */}
+        <div className="row mb-3">
+          <div className="col-12">
+            <Link to="/skill" className="text-warning text-decoration-none font-weight-bold">
+              <i className="fas fa-arrow-left mr-2"></i> Back to Skills
+            </Link>
+          </div>
+        </div>
 
+        {/* Skill Details Card */}
+        <div className="card bg-dark text-light border-warning shadow-lg p-4 rounded text-center">
+          <div className="py-4">
+            <i className={`fas ${foundSkill.icon} fa-6x text-warning mb-4`}></i>
+            <h1 className="display-4 text-warning font-weight-bold mb-3">{foundSkill.name}</h1>
+            <p className="lead text-light mx-auto" style={{ maxWidth: '650px', lineHeight: 1.6 }}>
+              {foundSkill.desc}
+            </p>
+          </div>
 
-                    </div>
-                </div>
-
-            </section>
-
-
-            <div className="d-flex justify-content-center p-1">
-                <button className="btn btn-link font-weight-light">
-                    <a href="/skill"><span ><button className="btn btn-primary px-3 " type="button">B a c k</button></span></a>
-                </button>
-            </div>
-
-
-
-            {/* <!-- update_button -->
-            <div className="bg-light">
-                <div className="row">
-                    <div className="col col-sm-4"></div>
-                    <div className="col col-sm-2">
-                        <div className="d-flex justify-content-center mt-1">
-                            <button className="btn btn-primary  mr-5 px-4 mt-1 font-weight-light shadow-sm">
-                                <a href="./update/skill.html" style={{textDecoration: "none"}}><span
-                                    className="h5 text-light">Edit</span></a>
-                            </button>
-                        </div>
-                    </div>
-                    <div className="col col-sm-2">
-                        <div className="d-flex justify-content-center mt-1">
-                            <button className="btn btn-danger ml-5 px-2 mt-1 font-weight-light shadow-sm">
-                                <a href="#" style={{textDecoration: "none"}}><span
-                                    className="h5 text-light">Delete</span></a>
-                            </button>
-                        </div>
-                    </div>
-                    <div className="col col-sm-4"></div>
-
-                </div>
-                <div className="d-flex justify-content-center p-2">
-                    <button className="btn btn-link font-weight-light">
-                        <a href="/skill"><span className="h5">Back</span></a>
-                    </button>
-                </div>
-            </div> */}
-
-        </>
-    )
+          <div className="mt-4">
+            <Link to="/skill" className="btn btn-warning text-dark font-weight-bold px-4 py-2 text-uppercase shadow-sm">
+              <i className="fas fa-arrow-left mr-2"></i> Back to All Skills
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
 
-export default skill_Details
+export default SkillDetails;

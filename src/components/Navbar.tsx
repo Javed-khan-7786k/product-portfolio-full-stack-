@@ -12,7 +12,7 @@ export function Navbar({ Search, adminToken, onLogout }: NavbarProps) {
 
   return (
     <header className="fixed-top">
-      <nav className="navbar navbar-expand-md navbar-dark bg-dark">
+      <nav className="navbar navbar-expand-md navbar-dark bg-dark shadow-sm">
         <Link to="/" className="navbar-brand">
           <i className="fas fa-child text-warning fa-2x"></i>
         </Link>
@@ -39,12 +39,12 @@ export function Navbar({ Search, adminToken, onLogout }: NavbarProps) {
               <Link className="nav-link text-light text-uppercase font-weight-bold px-3" to="/contact">Contact</Link>
             </li>
 
-            {/* Admin Badge & Logout when logged in */}
-            {adminToken && (
-              <li className="nav-item ml-2">
-                <span className="badge badge-warning text-dark px-2 py-1 mr-2" style={{ fontSize: '0.75rem' }}>
-                  <i className="fas fa-user-shield mr-1"></i> Admin Session
-                </span>
+            {/* Admin Login Link or Admin Session Logout */}
+            {adminToken ? (
+              <li className="nav-item ml-2 d-flex align-items-center">
+                <Link to="/admin/inquiries" className="badge badge-warning text-dark px-2 py-1 mr-2 font-weight-bold" title="View Inquiries Console">
+                  <i className="fas fa-inbox mr-1"></i> Inquiries
+                </Link>
                 <button
                   onClick={onLogout}
                   className="btn btn-outline-danger btn-sm text-uppercase font-weight-bold"
@@ -52,6 +52,12 @@ export function Navbar({ Search, adminToken, onLogout }: NavbarProps) {
                 >
                   Logout
                 </button>
+              </li>
+            ) : (
+              <li className="nav-item ml-2">
+                <Link className="btn btn-outline-warning btn-sm text-uppercase font-weight-bold px-3" to="/login">
+                  <i className="fas fa-lock mr-1"></i> Admin Login
+                </Link>
               </li>
             )}
           </ul>
