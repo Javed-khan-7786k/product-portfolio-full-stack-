@@ -6,94 +6,121 @@ a, a:hover, a:focus, a:active, a:visited,
   text-decoration: none !important;
 }
 
-/* Crisp High-Contrast Card Typography Rules */
+/* Softer 10% Muted Color System for Easy-on-the-Eyes Contrast */
+body {
+  background-color: #f8fafc !important;
+  color: #334155 !important;
+}
+
+/* Soft Cards */
 .card {
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
   border-radius: 12px !important;
   background-color: #ffffff !important;
-  border: 1px solid #e5e7eb !important;
+  border: 1px solid #e2e8f0 !important;
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08) !important;
 }
 
 .card-title, .card h1, .card h2, .card h3, .card h4, .card h5, .card h6 {
-  color: #111827 !important;
-  font-weight: 700 !important;
+  color: #1e293b !important;
+  font-weight: 600 !important;
 }
 
 .card-subtitle {
-  color: #4b5563 !important;
+  color: #64748b !important;
 }
 
 .card p, .card-text {
-  color: #374151 !important;
+  color: #475569 !important;
 }
 
 .card small, .card span {
-  color: #4b5563;
+  color: #64748b;
 }
 
-/* Rating Badge Styling */
-.badge-rating {
-  background-color: #fffbe6 !important;
-  color: #d97706 !important;
+/* Soft Warm Amber Badges & Accents */
+.badge-warning {
+  background-color: #fef3c7 !important;
+  color: #92400e !important;
   border: 1px solid #fde68a !important;
-  font-weight: 700 !important;
 }
 
-/* Modern Impressive Clean Modal Styling */
+.btn-warning {
+  background-color: #f59e0b !important;
+  color: #1e293b !important;
+  border: none !important;
+}
+
+.btn-warning:hover {
+  background-color: #d97706 !important;
+  color: #ffffff !important;
+}
+
+.btn-outline-warning {
+  border: 1px solid #f59e0b !important;
+  color: #d97706 !important;
+  background: transparent !important;
+}
+
+.btn-outline-warning:hover {
+  background-color: #fef3c7 !important;
+  color: #92400e !important;
+}
+
+/* Softer 10% Contrast Modals */
 .modal-content {
-  border-radius: 16px !important;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2) !important;
   border: 1px solid #cbd5e1 !important;
   background-color: #ffffff !important;
-  color: #0f172a !important;
+  color: #1e293b !important;
   overflow: hidden;
 }
 
 .modal-header {
-  background-color: #0f172a !important;
-  border-bottom: 3px solid #ffc107 !important;
-  padding: 1.25rem 1.5rem !important;
+  background-color: #1e293b !important;
+  border-bottom: 3px solid #f59e0b !important;
+  padding: 1.15rem 1.5rem !important;
 }
 
 .modal-title {
-  color: #ffc107 !important;
-  font-weight: 700 !important;
-  font-size: 1.25rem !important;
+  color: #f59e0b !important;
+  font-weight: 600 !important;
+  font-size: 1.2rem !important;
 }
 
 .modal label {
-  color: #0f172a !important;
-  font-weight: 700 !important;
-  margin-bottom: 6px;
+  color: #1e293b !important;
+  font-weight: 600 !important;
+  margin-bottom: 5px;
   font-size: 0.9rem;
 }
 
 .modal p, .modal small, .modal span {
-  color: #334155 !important;
+  color: #475569 !important;
 }
 
 .modal .form-control {
-  background-color: #ffffff !important;
-  color: #0f172a !important;
+  background-color: #f8fafc !important;
+  color: #1e293b !important;
   border: 1px solid #cbd5e1 !important;
   border-radius: 8px !important;
-  padding: 0.65rem 0.85rem !important;
+  padding: 0.6rem 0.85rem !important;
   font-size: 0.95rem;
 }
 
 .modal .form-control:focus {
   background-color: #ffffff !important;
-  color: #0f172a !important;
-  border-color: #3b82f6 !important;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+  color: #1e293b !important;
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15) !important;
 }
 
 .modal option {
   background-color: #ffffff !important;
-  color: #0f172a !important;
+  color: #1e293b !important;
 }
